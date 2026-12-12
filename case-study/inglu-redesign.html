@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inglu Website Redesign — Case Study</title>
+  <meta name="description" content="Inglu Website Redesign Case Study - Handmade portfolio of Parth.">
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&family=Space+Grotesk:wght@400;500;700;900&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  
+  <!-- CSS Stylesheet (Relative path) -->
+  <link rel="stylesheet" href="../main_v7_7_1.css">
+  <script>
+    (function() {
+      try {
+        var completed = sessionStorage.getItem('preloader_completed');
+        var isInternal = window.location.search.indexOf('internal_nav=true') !== -1 || 
+                         window.location.hash.indexOf('internal_nav=true') !== -1 ||
+                         (document.referrer && (
+                           document.referrer.indexOf('index.html') !== -1 || 
+                           document.referrer.indexOf('projects.html') !== -1 || 
+                           document.referrer.indexOf('case-study/') !== -1 ||
+                           document.referrer.indexOf('nudge-portfolio') !== -1 ||
+                           document.referrer.indexOf('archive') !== -1
+                         ));
+        if (completed === 'true' || isInternal || window.location.protocol === 'file:') {
+          document.documentElement.className += ' skip-preloader';
+          sessionStorage.setItem('preloader_completed', 'true');
+        }
+      } catch(e) {}
+    })();
+  </script>
+</head>
+<body class="is-loading cs-inglu-theme">
+  <!-- Premium System Assets Preloader -->
+  <div id="preloader">
+    <!-- Stickers -->
+    <div class="preloader-sticker note">
+      <div class="note-pin"></div>
+      <div style="font-size: 1.8rem; margin-top: 5px; color: #1A1A1A;">★</div>
+    </div>
+    <div class="preloader-sticker tape"></div>
+    <div class="preloader-sticker smiley" style="color: #1A1A1A;">☺</div>
+    <div class="preloader-sticker tag">
+      <div class="tag-pin"></div>
+      DESIGN
+    </div>
+    <div class="preloader-sticker stamp">
+      <div class="stamp-inner" style="color: #1A1A1A;">🌐</div>
+    </div>
+    <svg class="preloader-sticker loop-arrow" viewBox="0 0 100 100">
+      <path d="M20,20 Q50,90 75,50 T30,30" fill="none" stroke="#1A1A1A" stroke-width="5" stroke-linecap="round"/>
+      <path d="M22,38 L30,30 L38,38" fill="none" stroke="#1A1A1A" stroke-width="5" stroke-linecap="round"/>
+    </svg>
+
+    <!-- Main Content -->
+    <div class="preloader-content-wrap">
+      <div class="preloader-cursor-wrap">
+        <img src="../assets/custom_cursor.png" alt="Cursor Logo" class="preloader-cursor-logo">
+      </div>
+
+      <h1 class="preloader-title">Meet your <span class="highlight">guide.</span></h1>
+      <p class="preloader-subtitle">Everything here is meant to be explored.</p>
+      
+      <div class="preloader-status-text">Preparing the workspace...</div>
+
+      <!-- Neubrutalist Progress Box -->
+      <div class="preloader-progress-box">
+        <div class="preloader-progress-bar-bg">
+          <div class="preloader-bar"></div>
+        </div>
+        <span class="preloader-percentage">0%</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom Hand-drawn Cursor -->
+  <div id="custom-cursor">
+    <div class="cursor-visual"></div>
+  </div>
+
+  <!-- Ruler Sticky Navigation -->
+  <div id="app-container">
+  <header class="ruler-nav">
+    <div class="ruler-container">
+      <div class="ruler-ticks">
+        <div class="tick-marks"></div>
+      </div>
+      <div class="nav-content">
+        <a href="../index.html#work" class="nav-logo">
+          <span class="logo-txt"><span class="logo-txt-cursive">parth</span></span>
+        </a>
+        <nav class="nav-links">
+          <a href="../index.html#about" class="nav-item">01. ABOUT</a>
+          <a href="../index.html#work" class="nav-item">02. WORK</a>
+          <a href="../index.html#quests" class="nav-item">03. QUESTS</a>
+          <a href="../index.html#game" class="nav-item">04. CURSOR LAB</a>
+          <a href="../index.html#contact" class="nav-item">05. CONTACT</a>
+        </nav>
+        <div class="nav-status">
+          <span class="status-dot pulsing"></span>
+          <span class="status-txt">AVAILABLE FOR CONTRACT</span>
+        </div>
+      </div>
+      <div id="ruler-marker">
+        <div class="marker-pin"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="workspace">
+    <div class="case-study-workspace">
+      
+      <!-- Hero Header -->
+      <section class="case-study-hero" style="display: flex; flex-direction: column; align-items: center; text-align: center; justify-content: center; margin-bottom: 60px;">
+        <div class="case-study-meta" style="align-items: center; text-align: center;">
+          <span class="case-study-date">● DEC 5, 2025</span>
+          <h1 class="case-study-title" style="text-align: center;">Inglu</h1>
+          <p class="case-study-desc" style="text-align: center; max-width: 700px; margin: 0 auto 20px auto;">Redesigning Inglu's website to better communicate its mission and growing ecosystem.</p>
+          <div class="project-tags" style="justify-content: center;">
+            <span class="folder-tag" style="background-color: #1A1A1A; color: #FFFFFF;">RESPONSIVE LAYOUTS</span>
+            <span class="folder-tag" style="background-color: #1A1A1A; color: #FFFFFF;">UX/UI REDESIGN</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Giant Cover Image -->
+      <div class="case-study-visual">
+        <div class="visual-container">
+          <div class="visual-handle tl"></div>
+          <div class="visual-handle tr"></div>
+          <div class="visual-handle bl"></div>
+          <div class="visual-handle br"></div>
+          <img src="../assets/Inglu_cover.webp" alt="Inglu Mockup" class="visual-img critical-asset" decoding="async">
+        </div>
+      </div>
+
+      <!-- Case Study Content -->
+      <div class="case-study-layout">
+        
+        <section class="case-study-section">
+          <h2 class="case-study-section-title">The Real Problem</h2>
+          <p class="case-study-text">
+            Offline and online youth portals are often cluttered and hard to navigate, leading to high drop-off rates when students apply for internships, search opportunities, or register for bootcamps and local events.
+          </p>
+          <p class="case-study-text">
+            Inglu is a prominent youth startup and student community platform. The goal was to completely redesign their digital experience to align with a modern mobile-first generation, simplifying student registration, event discovery, and community interactions.
+          </p>
+        </section>
+
+        <!-- Inline Editorial Image -->
+        <div class="case-study-image-block">
+          <div class="visual-container" style="aspect-ratio: 1506 / 1670 !important; height: auto !important;">
+            <div class="visual-handle tl"></div>
+            <div class="visual-handle tr"></div>
+            <div class="visual-handle bl"></div>
+            <div class="visual-handle br"></div>
+            <img src="../assets/inglu2.webp" alt="Student community and collaboration" class="visual-img" loading="lazy" decoding="async">
+          </div>
+        </div>
+
+        <section class="case-study-section">
+          <h2 class="case-study-section-title">Finding the Fix</h2>
+          <p class="case-study-text">
+            We focused on simplifying the experience while giving Inglu a stronger visual identity.
+          </p>
+          <p class="case-study-text">
+            Our approach centered around three key improvements:
+          </p>
+          <ul class="case-study-list">
+            <li>
+              <span class="case-study-list-dot">●</span>
+              <span>Clearer visual hierarchy to make content easier to scan.</span>
+            </li>
+            <li>
+              <span class="case-study-list-dot">●</span>
+              <span>Consistent design system using reusable components, spacing, and typography.</span>
+            </li>
+            <li>
+              <span class="case-study-list-dot">●</span>
+              <span>A refreshed brand presence through bold colors, cleaner layouts, and modern UI patterns.</span>
+            </li>
+          </ul>
+          <p class="case-study-text" style="margin-top: 24px;">
+            Every screen was designed to feel cohesive, making the platform easier to explore while better reflecting Inglu's growing community.
+          </p>
+        </section>
+
+        <!-- Inline Editorial Image -->
+        <div class="case-study-image-block">
+          <div class="visual-container" style="aspect-ratio: 1132 / 1480 !important; height: auto !important;">
+            <div class="visual-handle tl"></div>
+            <div class="visual-handle tr"></div>
+            <div class="visual-handle bl"></div>
+            <div class="visual-handle br"></div>
+            <img src="../assets/inglu3.webp" alt="Workspace code desk" class="visual-img" loading="lazy" decoding="async">
+          </div>
+        </div>
+
+        <section class="case-study-section">
+          <h2 class="case-study-section-title">What Actually Happened</h2>
+          <p class="case-study-text">
+            The redesign brought Inglu's different offerings into a single, cohesive experience. From the landing page to the final contact section, every screen followed the same visual language, making the website feel more connected and easier to navigate.
+          </p>
+          <p class="case-study-text">
+            The project also helped establish a clearer design system, giving future pages a consistent foundation instead of treating each section as a separate layout.
+          </p>
+        </section>
+
+        <!-- Inline Editorial Image (Bespoke stationery curation) -->
+        <div class="case-study-image-block">
+          <div class="visual-container" style="aspect-ratio: 982 / 1222 !important; height: auto !important;">
+            <div class="visual-handle tl"></div>
+            <div class="visual-handle tr"></div>
+            <div class="visual-handle bl"></div>
+            <div class="visual-handle br"></div>
+            <img src="../assets/inglu4.webp" alt="Stylized student space" class="visual-img" loading="lazy" decoding="async">
+          </div>
+        </div>
+
+        <section class="case-study-section">
+          <h2 class="case-study-section-title">The Outcome</h2>
+          <p class="case-study-text">
+            The redesign brought Inglu's services into a single, cohesive experience with a consistent visual language and clearer information hierarchy.
+          </p>
+        </section>
+
+        <!-- Inline Editorial Image (Keyboard workspace) -->
+        <div class="case-study-image-block">
+          <div class="visual-container" style="aspect-ratio: 1356 / 1512 !important; height: auto !important;">
+            <div class="visual-handle tl"></div>
+            <div class="visual-handle tr"></div>
+            <div class="visual-handle bl"></div>
+            <div class="visual-handle br"></div>
+            <img src="../assets/inglu5.webp" alt="Bespoke desk tools and code" class="visual-img" loading="lazy" decoding="async">
+          </div>
+        </div>
+
+        <section class="case-study-section">
+          <h2 class="case-study-section-title">Project Highlights</h2>
+          <p class="case-study-text">
+            Throughout this redesign, we focused on creating a website that feels modern, structured, and approachable while staying true to Inglu's identity.
+          </p>
+          <p class="case-study-text">
+            Key highlights include:
+          </p>
+          <ul class="case-study-list">
+            <li>
+              <span class="case-study-list-dot">●</span>
+              <span>Complete visual redesign of the landing page and supporting sections.</span>
+            </li>
+            <li>
+              <span class="case-study-list-dot">●</span>
+              <span>Consistent design system using reusable components, typography, spacing, and color.</span>
+            </li>
+            <li>
+              <span class="case-study-list-dot">●</span>
+              <span>Clear content hierarchy that improves readability across long-form pages.</span>
+            </li>
+            <li>
+              <span class="case-study-list-dot">●</span>
+              <span>Fully responsive layouts designed for desktop and mobile experiences.</span>
+            </li>
+            <li>
+              <span class="case-study-list-dot">●</span>
+              <span>A refreshed visual language that better communicates Inglu's community-driven mission.</span>
+            </li>
+          </ul>
+        </section>
+
+        <!-- Inline Editorial Image (Visual layout overview) -->
+        <div class="case-study-image-block">
+          <div class="visual-container" style="aspect-ratio: 1044 / 1466 !important; height: auto !important;">
+            <div class="visual-handle tl"></div>
+            <div class="visual-handle tr"></div>
+            <div class="visual-handle bl"></div>
+            <div class="visual-handle br"></div>
+            <img src="../assets/inglu6.webp" alt="Visual desk layout overview" class="visual-img" loading="lazy" decoding="async">
+          </div>
+        </div>
+
+        <section class="case-study-section" style="margin-top: 60px;">
+          <h2 class="case-study-section-title">Reflection</h2>
+          <p class="case-study-text">
+            This project challenged us to balance simplicity with personality.
+          </p>
+          <p class="case-study-text">
+            Rather than adding unnecessary visual elements, we focused on improving hierarchy, consistency, and structure across every screen. Working through multiple layouts helped us understand how small decisions in spacing, typography, and composition can completely change the experience of a website.
+          </p>
+          <p class="case-study-text">
+            The final result is a cleaner, more cohesive digital experience that reflects Inglu's vision while establishing a stronger foundation for future product growth.
+          </p>
+        </section>
+
+        <!-- Footer Case Study Navigation -->
+        <footer class="case-study-footer-nav">
+          <a href="../index.html#work" class="cs-nav-btn">← BACK TO HOME</a>
+          <a href="illustrations.html" class="cs-nav-btn">NEXT PROJECT: ILLUSTRATIONS →</a>
+        </footer>
+      </div> <!-- Close case-study-workspace -->
+
+      <!-- CONTACT SECTION -->
+      <section id="contact" class="contact-section matchbox-pad">
+        <div class="matchbox-container">
+          <!-- Hero Text -->
+          <div class="contact-hero-wrap">
+            <div class="contact-subtitle">IT'S A</div>
+            <h2 class="contact-title">
+              MATCH<span class="matchstick-dot-container">.<svg class="dot-matchstick-svg" viewBox="0 0 60 190" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <!-- Shadow (slanted grey line) -->
+                  <rect x="28" y="15" width="10" height="130" fill="rgba(0,0,0,0.08)"/>
+                  <!-- Matchstick body (Wood) -->
+                  <rect x="25" y="10" width="10" height="130" fill="#F3DCA3" stroke="#1A1A1A" stroke-width="3.5"/>
+                  <!-- Wood grain lines -->
+                  <line x1="28" y1="20" x2="28" y2="135" stroke="#CBB170" stroke-width="1.5"/>
+                  <line x1="32" y1="15" x2="32" y2="125" stroke="#CBB170" stroke-width="1.5"/>
+                  <!-- Match Head (bulbous sulfur tip at the bottom, acting as the dot) -->
+                  <path d="M 18 135 C 14 135, 12 142, 12 152 C 12 165, 20 172, 30 172 C 40 172, 48 165, 48 152 C 48 142, 46 135, 42 135 C 37 135, 36 142, 30 142 C 24 142, 23 135, 18 135 Z" fill="var(--color-pink)" stroke="#1A1A1A" stroke-width="3.5" stroke-linejoin="round"/>
+                  <!-- Dimension/shine highlight on match head -->
+                  <path d="M 20 145 C 17 145, 17 150, 17 155" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" fill="none"/>
+                </svg></span>
+            </h2>
+          </div>
+          
+          <!-- Supporting Copy -->
+          <div class="contact-tagline handwritten">
+            You made it this far.<br>
+            We should probably <span class="talk-wrap">talk<svg class="talk-underline" viewBox="0 0 60 10" fill="none"><path d="M3 3 C 20 6, 40 2, 57 4 M 6 7 C 22 9, 38 6, 54 7" stroke="var(--color-pink)" stroke-width="2.5" stroke-linecap="round" fill="none"/></svg></span>.
+          </div>
+
+          <!-- CTA Button Container -->
+          <div class="match-cta-composite">
+            <div class="cta-button-container">
+              <a href="mailto:shringi.parth11@gmail.com" class="btn btn-match-email btn-huge">
+                SEND EMAIL →
+              </a>
+            </div>
+          </div>
+
+          <!-- Social Links (Vintage Matchbox Side Labels) -->
+          <div class="vintage-labels-row">
+            <!-- Instagram -->
+            <a href="https://www.instagram.com/parthshringii?igsh=bXJqcDhoMWVpcHg%3D&utm_source=qr" target="_blank" data-url="https://www.instagram.com/parthshringii?igsh=bXJqcDhoMWVpcHg%3D&utm_source=qr" class="matchbox-side-label label-instagram tilt-left">
+              <svg class="label-bg" viewBox="0 0 180 54" preserveAspectRatio="none">
+                <path d="M 0,0 L 180,0 L 180,19 A 8,8 0 0,0 180,35 L 180,54 L 0,54 L 0,35 A 8,8 0 0,0 0,19 Z" fill="var(--color-pink)" stroke="#1A1A1A" stroke-width="3"/>
+              </svg>
+              <div class="label-content">
+                <span class="label-icon">✦</span>
+                <span>INSTAGRAM</span>
+                <span class="label-icon">✦</span>
+              </div>
+            </a>
+
+            <!-- Behance -->
+            <a href="https://www.behance.net/parthshringi/projects" target="_blank" data-url="https://www.behance.net/parthshringi/projects" class="matchbox-side-label label-behance tilt-right">
+              <svg class="label-bg" viewBox="0 0 180 54" preserveAspectRatio="none">
+                <path d="M 0,0 L 180,0 L 180,19 A 8,8 0 0,0 180,35 L 180,54 L 0,54 L 0,35 A 8,8 0 0,0 0,19 Z" fill="var(--color-blue)" stroke="#1A1A1A" stroke-width="3"/>
+              </svg>
+              <div class="label-content">
+                <span class="label-icon">✦</span>
+                <span>BEHANCE</span>
+                <span class="label-icon">✦</span>
+              </div>
+            </a>
+
+            <!-- LinkedIn -->
+            <a href="https://www.linkedin.com/in/parth-shringi-5a56012a0?utm_source=share_via&utm_content=profile&utm_medium=member_ios" target="_blank" data-url="https://www.linkedin.com/in/parth-shringi-5a56012a0?utm_source=share_via&utm_content=profile&utm_medium=member_ios" class="matchbox-side-label label-linkedin tilt-left-small">
+              <svg class="label-bg" viewBox="0 0 180 54" preserveAspectRatio="none">
+                <path d="M 0,0 L 180,0 L 180,19 A 8,8 0 0,0 180,35 L 180,54 L 0,54 L 0,35 A 8,8 0 0,0 0,19 Z" fill="var(--color-yellow)" stroke="#1A1A1A" stroke-width="3"/>
+              </svg>
+              <div class="label-content">
+                <span class="label-icon">✦</span>
+                <span>LINKEDIN</span>
+                <span class="label-icon">✦</span>
+              </div>
+            </a>
+
+            <!-- Email -->
+            <a href="mailto:shringi.parth11@gmail.com" data-url="mailto:shringi.parth11@gmail.com" class="matchbox-side-label label-email tilt-right-small">
+              <svg class="label-bg" viewBox="0 0 180 54" preserveAspectRatio="none">
+                <path d="M 0,0 L 180,0 L 180,19 A 8,8 0 0,0 180,35 L 180,54 L 0,54 L 0,35 A 8,8 0 0,0 0,19 Z" fill="#F7F5F0" stroke="#1A1A1A" stroke-width="3"/>
+              </svg>
+              <div class="label-content">
+                <span class="label-icon">✦</span>
+                <span>EMAIL</span>
+                <span class="label-icon">✦</span>
+              </div>
+            </a>
+          </div>
+        </div>
+      </section>
+    </div> <!-- Close case-study-workspace -->
+  </main>
+  </div>
+
+  <!-- GSAP Animations CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  
+  <!-- Interactive Script -->
+  <script src="../script_v4_7_1.js"></script>
+</body>
+</html>

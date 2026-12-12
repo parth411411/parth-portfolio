@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Illustrations — Case Study</title>
+  <meta name="description" content="Illustrations Case Study - Handmade portfolio of Parth.">
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&family=Space+Grotesk:wght@400;500;700;900&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  
+  <!-- CSS Stylesheet (Relative path) -->
+  <link rel="stylesheet" href="../main_v7_7_1.css">
+  <style>
+    /* Reset Illustrations showcase to a clean masonry layout */
+    .illustrations-visual-wrapper {
+      max-width: 1100px !important;
+      border: none !important;
+      box-shadow: none !important;
+      background: none !important;
+      padding: 0 !important;
+    }
+    
+    .illustrations-visual-wrapper .desk-board {
+      border: none !important;
+      box-shadow: none !important;
+      max-width: 100% !important;
+      height: auto !important;
+      margin: 0 !important;
+      /* Masonry via CSS columns */
+      display: block !important;
+      columns: 3 !important;
+      column-gap: 22px !important;
+      padding: 20px 0 !important;
+      background: transparent !important;
+      overflow: visible !important;
+    }
+    
+    @media (max-width: 900px) {
+      .illustrations-visual-wrapper .desk-board {
+        columns: 2 !important;
+        column-gap: 18px !important;
+      }
+    }
+    
+    @media (max-width: 540px) {
+      .illustrations-visual-wrapper .desk-board {
+        columns: 1 !important;
+      }
+    }
+
+    /* Clean illustration card container — break-inside prevents column splits */
+    .illustrations-visual-wrapper .desk-item.desk-art {
+      break-inside: avoid !important;
+      display: block !important;
+      position: relative !important;
+      top: auto !important;
+      left: auto !important;
+      right: auto !important;
+      bottom: auto !important;
+      width: 100% !important;
+      height: auto !important;
+      transform: none !important;
+      margin: 0 0 22px 0 !important;
+      padding: 0 !important;
+      background: #FFFFFF !important;
+      border: 3px solid #1A1A1A !important;
+      box-shadow: 5px 5px 0px #1A1A1A !important;
+      border-radius: 10px !important;
+      overflow: hidden !important;
+      transition: transform 0.2s ease, box-shadow 0.2s ease !important;
+      flex-direction: unset !important;
+    }
+    
+    .illustrations-visual-wrapper .desk-item.desk-art:hover {
+      transform: translate(-3px, -3px) !important;
+      box-shadow: 8px 8px 0px #1A1A1A !important;
+      z-index: 5 !important;
+    }
+
+    .illustrations-visual-wrapper .desk-item.desk-art:active {
+      transform: translate(1px, 1px) !important;
+      box-shadow: 3px 3px 0px #1A1A1A !important;
+    }
+
+    /* Image wrapper — no fixed height, aspect-ratio drives the height */
+    .illustrations-visual-wrapper .desk-item.desk-art .art-content {
+      position: relative !important;
+      width: 100% !important;
+      overflow: hidden !important;
+      background-color: #FAF9F6 !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      display: block !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+      height: auto !important;
+      transform: none !important;
+    }
+
+    .illustrations-visual-wrapper .desk-item.desk-art .art-content img {
+      width: 100% !important;
+      height: auto !important;
+      object-fit: contain !important;
+      display: block !important;
+      border-radius: 0 !important;
+      position: static !important;
+      transform: none !important;
+      transition: transform 0.3s ease !important;
+    }
+
+    .illustrations-visual-wrapper .desk-item.desk-art:hover .art-content img {
+      transform: scale(1.02) !important;
+    }
+
+    /* Label hidden — pure image gallery */
+    .illustrations-visual-wrapper .desk-item.desk-art .art-label {
+      display: none !important;
+    }
+
+    /* Hide desk instructions row */
+    .illustrations-visual-wrapper .desk-instructions {
+      display: none !important;
+      border-radius: 8px !important;
+      background: #FFF !important;
+    }
+  </style>
+  <script>
+    (function() {
+      try {
+        var completed = sessionStorage.getItem('preloader_completed');
+        var isInternal = window.location.search.indexOf('internal_nav=true') !== -1 || 
+                         window.location.hash.indexOf('internal_nav=true') !== -1 ||
+                         (document.referrer && (
+                           document.referrer.indexOf('index.html') !== -1 || 
+                           document.referrer.indexOf('projects.html') !== -1 || 
+                           document.referrer.indexOf('case-study/') !== -1 ||
+                           document.referrer.indexOf('nudge-portfolio') !== -1 ||
+                           document.referrer.indexOf('archive') !== -1
+                         ));
+        if (completed === 'true' || isInternal || window.location.protocol === 'file:') {
+          document.documentElement.className += ' skip-preloader';
+          sessionStorage.setItem('preloader_completed', 'true');
+        }
+      } catch(e) {}
+    })();
+  </script>
+</head>
+<body class="is-loading">
+  <!-- Premium System Assets Preloader -->
+  <div id="preloader">
+    <!-- Stickers -->
+    <div class="preloader-sticker note">
+      <div class="note-pin"></div>
+      <div style="font-size: 1.8rem; margin-top: 5px; color: #1A1A1A;">★</div>
+    </div>
+    <div class="preloader-sticker tape"></div>
+    <div class="preloader-sticker smiley" style="color: #1A1A1A;">☺</div>
+    <div class="preloader-sticker tag">
+      <div class="tag-pin"></div>
+      DESIGN
+    </div>
+    <div class="preloader-sticker stamp">
+      <div class="stamp-inner" style="color: #1A1A1A;">🌐</div>
+    </div>
+    <svg class="preloader-sticker loop-arrow" viewBox="0 0 100 100">
+      <path d="M20,20 Q50,90 75,50 T30,30" fill="none" stroke="#1A1A1A" stroke-width="5" stroke-linecap="round"/>
+      <path d="M22,38 L30,30 L38,38" fill="none" stroke="#1A1A1A" stroke-width="5" stroke-linecap="round"/>
+    </svg>
+
+    <!-- Main Content -->
+    <div class="preloader-content-wrap">
+      <div class="preloader-cursor-wrap">
+        <img src="../assets/custom_cursor.png" alt="Cursor Logo" class="preloader-cursor-logo">
+      </div>
+
+      <h1 class="preloader-title">Meet your <span class="highlight">guide.</span></h1>
+      <p class="preloader-subtitle">Everything here is meant to be explored.</p>
+      
+      <div class="preloader-status-text">Preparing the workspace...</div>
+
+      <!-- Neubrutalist Progress Box -->
+      <div class="preloader-progress-box">
+        <div class="preloader-progress-bar-bg">
+          <div class="preloader-bar"></div>
+        </div>
+        <span class="preloader-percentage">0%</span>
+      </div>
+    </div>
+  </div>
+ 
+  <!-- Custom Hand-drawn Cursor -->
+  <div id="custom-cursor">
+    <div class="cursor-visual"></div>
+  </div>
+ 
+  <!-- Ruler Sticky Navigation -->
+  <div id="app-container">
+  <header class="ruler-nav">
+    <div class="ruler-container">
+      <div class="ruler-ticks">
+        <div class="tick-marks"></div>
+      </div>
+      <div class="nav-content">
+        <a href="../index.html#work" class="nav-logo">
+          <span class="logo-txt"><span class="logo-txt-cursive">parth</span></span>
+        </a>
+        <nav class="nav-links">
+          <a href="../index.html#about" class="nav-item">01. ABOUT</a>
+          <a href="../index.html#work" class="nav-item">02. WORK</a>
+          <a href="../index.html#quests" class="nav-item">03. QUESTS</a>
+          <a href="../index.html#game" class="nav-item">04. CURSOR LAB</a>
+          <a href="../index.html#contact" class="nav-item">05. CONTACT</a>
+        </nav>
+        <div class="nav-status">
+          <span class="status-dot pulsing"></span>
+          <span class="status-txt">AVAILABLE FOR CONTRACT</span>
+        </div>
+      </div>
+      <div id="ruler-marker">
+        <div class="marker-pin"></div>
+      </div>
+    </div>
+  </header>
+ 
+  <!-- Main Workspace -->
+  <main class="workspace">
+    <div class="case-study-workspace">
+      
+      <!-- Hero Header (Centered Layout) -->
+      <section class="case-study-hero" style="display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; margin-bottom: 60px;">
+        <div class="case-study-meta" style="display: flex; flex-direction: column; align-items: center; text-align: center; max-width: 800px; margin: 0 auto; width: 100%;">
+
+          <h1 class="case-study-title" style="text-align: center; margin-left: auto; margin-right: auto; font-family: var(--font-sans) !important; font-weight: 900 !important; font-size: clamp(2.8rem, 6.5vw, 5.5rem); line-height: 0.9; letter-spacing: -0.03em;">Illustration Archive</h1>
+          <p class="case-study-desc" style="text-align: center; max-width: 650px; font-size: 1.25rem; line-height: 1.5; margin-bottom: 24px; margin-left: auto; margin-right: auto;">
+            A collection of characters, experiments, and visual explorations.
+          </p>
+          <div class="project-tags" style="display: flex; justify-content: center; gap: 10px; margin-bottom: 30px; width: 100%;">
+            <span class="folder-tag" style="background-color: #1A1A1A; color: #FFFFFF;">CHARACTER DESIGN</span>
+            <span class="folder-tag" style="background-color: #1A1A1A; color: #FFFFFF;">VISUAL EXPLORATION</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Giant Cover Image (Centered Desk Board mockup wrapper) -->
+      <div class="case-study-visual" style="margin-bottom: 80px;">
+        <div class="visual-container illustrations-visual-wrapper">
+          <div class="visual-handle tl" style="background-color: var(--color-pink);"></div>
+          <div class="visual-handle tr" style="background-color: var(--color-pink);"></div>
+          <div class="visual-handle bl" style="background-color: var(--color-pink);"></div>
+          <div class="visual-handle br" style="background-color: var(--color-pink);"></div>
+          
+          <div class="desk-board">
+            <!-- 1. Cyberpunk Nomad -->
+            <div class="desk-item desk-art" data-id="1">
+              <div class="art-content" style="aspect-ratio: 1624 / 1180 !important;">
+                <img src="../assets/illustration1.webp" alt="Cyberpunk Nomad" loading="lazy" decoding="async">
+              </div>
+            </div>
+
+            <!-- 2. Neon Samurai -->
+            <div class="desk-item desk-art" data-id="2">
+              <div class="art-content" style="aspect-ratio: 1374 / 1180 !important;">
+                <img src="../assets/illustration2.webp" alt="Illustration 2" loading="lazy" decoding="async">
+              </div>
+            </div>
+
+            <!-- 3. Illustration 3 -->
+            <div class="desk-item desk-art" data-id="3">
+              <div class="art-content" style="aspect-ratio: 598 / 1032 !important;">
+                <img src="../assets/illustration3.webp" alt="Illustration 3" loading="lazy" decoding="async">
+              </div>
+            </div>
+
+            <!-- 4. Frog Mascot Sticker -->
+            <div class="desk-item desk-art" data-id="4">
+              <div class="art-content" style="aspect-ratio: 364 / 400 !important;">
+                <img src="../assets/avatar_sticker.webp" alt="Frog Mascot Sticker" loading="lazy" decoding="async">
+              </div>
+            </div>
+
+            <!-- 5. Electric Dreams -->
+            <div class="desk-item desk-art" data-id="5">
+              <div class="art-content" style="aspect-ratio: 1680 / 1186 !important;">
+                <img src="../assets/illustration4.webp" alt="Electric Dreams Cover" loading="lazy" decoding="async">
+              </div>
+            </div>
+
+            <!-- 6. Vaporwave Sun -->
+            <div class="desk-item desk-art" data-id="6">
+              <div class="art-content" style="aspect-ratio: 1124 / 912 !important;">
+                <img src="../assets/illustration6.webp" alt="Vaporwave Sun" loading="lazy" decoding="async">
+              </div>
+            </div>
+
+            <!-- 7. Still Life Study -->
+            <div class="desk-item desk-art" data-id="7">
+              <div class="art-content" style="aspect-ratio: 780 / 1106 !important;">
+                <img src="../assets/illustration7.webp" alt="Morning Still Life" loading="lazy" decoding="async">
+              </div>
+            </div>
+
+            <!-- 8. Anatomy Study -->
+            <div class="desk-item desk-art" data-id="8">
+              <div class="art-content" style="aspect-ratio: 972 / 996 !important;">
+                <img src="../assets/illustration8.webp" alt="Anatomy Studies" loading="lazy" decoding="async">
+              </div>
+            </div>
+
+            <!-- 9. Cyber Sunset -->
+            <div class="desk-item desk-art" data-id="9">
+              <div class="art-content" style="aspect-ratio: 584 / 576 !important;">
+                <img src="../assets/illustration9.webp" alt="Cyber Sunset" loading="lazy" decoding="async">
+              </div>
+            </div>
+
+            <!-- 10. Space Explorer -->
+            <div class="desk-item desk-art" data-id="10">
+              <div class="art-content" style="aspect-ratio: 1648 / 1278 !important;">
+                <img src="../assets/illustration10.webp" alt="Space Explorer" loading="lazy" decoding="async">
+              </div>
+            </div>
+
+            <!-- 11. Botanical Study -->
+            <div class="desk-item desk-art" data-id="11">
+              <div class="art-content" style="aspect-ratio: 1652 / 1276 !important;">
+                <img src="../assets/illustration11.webp" alt="Botanical Lineart" loading="lazy" decoding="async">
+              </div>
+            </div>
+
+            <!-- 12. Abstract Swatches -->
+            <div class="desk-item desk-art" data-id="12">
+              <div class="art-content" style="aspect-ratio: 820 / 1022 !important;">
+                <img src="../assets/illustration12.webp" alt="Abstract Color Study" loading="lazy" decoding="async">
+              </div>
+            </div>
+
+            <!-- 13. Cafe Doodles -->
+            <div class="desk-item desk-art" data-id="13">
+              <div class="art-content" style="aspect-ratio: 1352 / 1306 !important;">
+                <img src="../assets/illustration13.webp" alt="Cafe Quick Doodles" loading="lazy" decoding="async">
+              </div>
+            </div>
+
+            <!-- 14. Illustration 14 -->
+            <div class="desk-item desk-art" data-id="14">
+              <div class="art-content" style="aspect-ratio: 854 / 854 !important;">
+                <img src="../assets/illustration14.webp" alt="Illustration 14" loading="lazy" decoding="async">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer Case Study Navigation -->
+      <footer class="case-study-footer-nav">
+        <a href="../index.html#work" class="cs-nav-btn">← BACK TO HOME</a>
+        <a href="poster-lab.html" class="cs-nav-btn">NEXT PROJECT: POSTER LAB →</a>
+      </footer> <!-- Close case-study-workspace -->
+ 
+<!-- CONTACT SECTION -->
+    <section id="contact" class="contact-section matchbox-pad">
+      <div class="matchbox-container">
+        <!-- Hero Text -->
+        <div class="contact-hero-wrap">
+          <div class="contact-subtitle">IT'S A</div>
+          <h2 class="contact-title">
+            MATCH<span class="matchstick-dot-container">.<svg class="dot-matchstick-svg" viewBox="0 0 60 190" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Shadow (slanted grey line) -->
+                <rect x="28" y="15" width="10" height="130" fill="rgba(0,0,0,0.08)"/>
+                <!-- Matchstick body (Wood) -->
+                <rect x="25" y="10" width="10" height="130" fill="#F3DCA3" stroke="#1A1A1A" stroke-width="3.5"/>
+                <!-- Wood grain lines -->
+                <line x1="28" y1="20" x2="28" y2="135" stroke="#CBB170" stroke-width="1.5"/>
+                <line x1="32" y1="15" x2="32" y2="125" stroke="#CBB170" stroke-width="1.5"/>
+                <!-- Match Head (bulbous sulfur tip at the bottom, acting as the dot) -->
+                <path d="M 18 135 C 14 135, 12 142, 12 152 C 12 165, 20 172, 30 172 C 40 172, 48 165, 48 152 C 48 142, 46 135, 42 135 C 37 135, 36 142, 30 142 C 24 142, 23 135, 18 135 Z" fill="var(--color-pink)" stroke="#1A1A1A" stroke-width="3.5" stroke-linejoin="round"/>
+                <!-- Dimension/shine highlight on match head -->
+                <path d="M 20 145 C 17 145, 17 150, 17 155" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" fill="none"/>
+              </svg></span>
+          </h2>
+        </div>
+        
+        <!-- Supporting Copy -->
+        <div class="contact-tagline handwritten">
+          You made it this far.<br>
+          We should probably <span class="talk-wrap">talk<svg class="talk-underline" viewBox="0 0 60 10" fill="none"><path d="M3 3 C 20 6, 40 2, 57 4 M 6 7 C 22 9, 38 6, 54 7" stroke="var(--color-pink)" stroke-width="2.5" stroke-linecap="round" fill="none"/></svg></span>.
+        </div>
+ 
+        <!-- CTA Button Container -->
+        <div class="match-cta-composite">
+          <div class="cta-button-container">
+            <a href="mailto:shringi.parth11@gmail.com" class="btn btn-match-email btn-huge">
+              SEND EMAIL →
+            </a>
+          </div>
+        </div>
+ 
+        <!-- Social Links (Vintage Matchbox Side Labels) -->
+        <div class="vintage-labels-row">
+          <!-- Instagram -->
+          <a href="https://www.instagram.com/parthshringii?igsh=bXJqcDhoMWVpcHg%3D&utm_source=qr" target="_blank" data-url="https://www.instagram.com/parthshringii?igsh=bXJqcDhoMWVpcHg%3D&utm_source=qr" class="matchbox-side-label label-instagram tilt-left">
+            <svg class="label-bg" viewBox="0 0 180 54" preserveAspectRatio="none">
+              <path d="M 0,0 L 180,0 L 180,19 A 8,8 0 0,0 180,35 L 180,54 L 0,54 L 0,35 A 8,8 0 0,0 0,19 Z" fill="var(--color-pink)" stroke="#1A1A1A" stroke-width="3"/>
+            </svg>
+            <div class="label-content">
+              <span class="label-icon">✦</span>
+              <span>INSTAGRAM</span>
+              <span class="label-icon">✦</span>
+            </div>
+          </a>
+ 
+          <!-- Behance -->
+          <a href="https://www.behance.net/parthshringi/projects" target="_blank" data-url="https://www.behance.net/parthshringi/projects" class="matchbox-side-label label-behance tilt-right">
+            <svg class="label-bg" viewBox="0 0 180 54" preserveAspectRatio="none">
+              <path d="M 0,0 L 180,0 L 180,19 A 8,8 0 0,0 180,35 L 180,54 L 0,54 L 0,35 A 8,8 0 0,0 0,19 Z" fill="var(--color-blue)" stroke="#1A1A1A" stroke-width="3"/>
+            </svg>
+            <div class="label-content">
+              <span class="label-icon">✦</span>
+              <span>BEHANCE</span>
+              <span class="label-icon">✦</span>
+            </div>
+          </a>
+ 
+          <!-- LinkedIn -->
+          <a href="https://www.linkedin.com/in/parth-shringi-5a56012a0?utm_source=share_via&utm_content=profile&utm_medium=member_ios" target="_blank" data-url="https://www.linkedin.com/in/parth-shringi-5a56012a0?utm_source=share_via&utm_content=profile&utm_medium=member_ios" class="matchbox-side-label label-linkedin tilt-left-small">
+            <svg class="label-bg" viewBox="0 0 180 54" preserveAspectRatio="none">
+              <path d="M 0,0 L 180,0 L 180,19 A 8,8 0 0,0 180,35 L 180,54 L 0,54 L 0,35 A 8,8 0 0,0 0,19 Z" fill="var(--color-yellow)" stroke="#1A1A1A" stroke-width="3"/>
+            </svg>
+            <div class="label-content">
+              <span class="label-icon">✦</span>
+              <span>LINKEDIN</span>
+              <span class="label-icon">✦</span>
+            </div>
+          </a>
+ 
+          <!-- Email -->
+          <a href="mailto:shringi.parth11@gmail.com" data-url="mailto:shringi.parth11@gmail.com" class="matchbox-side-label label-email tilt-right-small">
+            <svg class="label-bg" viewBox="0 0 180 54" preserveAspectRatio="none">
+              <path d="M 0,0 L 180,0 L 180,19 A 8,8 0 0,0 180,35 L 180,54 L 0,54 L 0,35 A 8,8 0 0,0 0,19 Z" fill="#F7F5F0" stroke="#1A1A1A" stroke-width="3"/>
+            </svg>
+            <div class="label-content">
+              <span class="label-icon">✦</span>
+              <span>EMAIL</span>
+              <span class="label-icon">✦</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+    </main>
+  </div>
+
+
+
+  <!-- Fullscreen Lightbox Viewer -->
+  <div id="lightbox" class="lightbox">
+    <div class="lightbox-content">
+      <button class="folder-close-btn" id="lightbox-close-btn" style="top: -20px; right: -20px;">CLOSE [X]</button>
+      <img id="lightbox-img" src="" alt="Enlarged Illustration" class="lightbox-img">
+      <h3 id="lightbox-title" class="lightbox-title">Illustration Title</h3>
+      <div id="lightbox-date" class="lightbox-date">Jan 2026</div>
+    </div>
+  </div>
+ 
+  <!-- GSAP Animations CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  
+  <!-- Interactive Script -->
+  <script src="../script_v4_7_1.js"></script>
+</body>
+</html>

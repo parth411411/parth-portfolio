@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Parth Designs — Creative Product Designer & Developer</title>
+  <meta name="description" content="Portfolio of Parth, an elite creative product designer and developer specializing in handcrafted digital interfaces and editorial interactive design. Inspired by physical desks and sticker art.">
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&family=Dancing+Script:wght@400;700&family=Herr+Von+Muellerhoff&family=Kaushan+Script&family=Lora:ital,wght@0,400;0,600;1,400&family=Monsieur+La+Doulaise&family=Pacifico&family=Pinyon+Script&family=Satisfy&family=Space+Grotesk:wght@400;500;700;900&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  
+  <!-- CSS Stylesheet -->
+  <link rel="stylesheet" href="main_v7_7_1.css">
+  <script>
+    (function() {
+      try {
+        var completed = sessionStorage.getItem('preloader_completed');
+        var isInternal = window.location.search.indexOf('internal_nav=true') !== -1 || 
+                         window.location.hash.indexOf('internal_nav=true') !== -1 ||
+                         (document.referrer && (
+                           document.referrer.indexOf('index.html') !== -1 || 
+                           document.referrer.indexOf('projects.html') !== -1 || 
+                           document.referrer.indexOf('case-study/') !== -1 ||
+                           document.referrer.indexOf('nudge-portfolio') !== -1 ||
+                           document.referrer.indexOf('archive') !== -1
+                         ));
+        if (completed === 'true' || isInternal || window.location.protocol === 'file:') {
+          document.documentElement.className += ' skip-preloader';
+          sessionStorage.setItem('preloader_completed', 'true');
+        }
+      } catch(e) {}
+    })();
+  </script>
+</head>
+<body class="is-loading">
+  <!-- Premium System Assets Preloader -->
+  <div id="preloader">
+    <!-- Stickers -->
+    <div class="preloader-sticker note">
+      <div class="note-pin"></div>
+      <div style="font-size: 1.8rem; margin-top: 5px; color: #1A1A1A;">★</div>
+    </div>
+    <div class="preloader-sticker tape"></div>
+    <div class="preloader-sticker smiley" style="color: #1A1A1A;">☺</div>
+    <div class="preloader-sticker tag">
+      <div class="tag-pin"></div>
+      DESIGN
+    </div>
+    <div class="preloader-sticker stamp">
+      <div class="stamp-inner" style="color: #1A1A1A;">🌐</div>
+    </div>
+    <svg class="preloader-sticker loop-arrow" viewBox="0 0 100 100">
+      <path d="M20,20 Q50,90 75,50 T30,30" fill="none" stroke="#1A1A1A" stroke-width="5" stroke-linecap="round"/>
+      <path d="M22,38 L30,30 L38,38" fill="none" stroke="#1A1A1A" stroke-width="5" stroke-linecap="round"/>
+    </svg>
+
+    <!-- Main Content -->
+    <div class="preloader-content-wrap">
+      <div class="preloader-cursor-wrap">
+        <img src="assets/custom_cursor.png" alt="Cursor Logo" class="preloader-cursor-logo">
+      </div>
+
+      <h1 class="preloader-title">Meet your <span class="highlight">guide.</span></h1>
+      <p class="preloader-subtitle">Everything here is meant to be explored.</p>
+      
+      <div class="preloader-status-text">Preparing the workspace...</div>
+
+      <!-- Neubrutalist Progress Box -->
+      <div class="preloader-progress-box">
+        <div class="preloader-progress-bar-bg">
+          <div class="preloader-bar"></div>
+        </div>
+        <span class="preloader-percentage">0%</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom Hand-drawn Cursor -->
+  <div id="custom-cursor">
+    <div class="cursor-visual"></div>
+  </div>
+
+  <!-- Ruler Sticky Navigation -->
+  <div id="app-container">
+  <header class="ruler-nav">
+    <div class="ruler-container">
+      <div class="ruler-ticks">
+        <!-- Generates vertical markings resembling a draft ruler -->
+        <div class="tick-marks"></div>
+      </div>
+      <div class="nav-content">
+        <a href="#" class="nav-logo">
+          <span class="logo-txt"><span class="logo-txt-cursive">parth</span></span>
+        </a>
+        <nav class="nav-links">
+          <a href="#about" class="nav-item">01. ABOUT</a>
+          <a href="#work" class="nav-item">02. WORK</a>
+          <a href="#quests" class="nav-item">03. QUESTS</a>
+          <a href="#game" class="nav-item">04. CURSOR LAB</a>
+          <a href="#contact" class="nav-item">05. CONTACT</a>
+        </nav>
+        <div class="nav-status">
+          <span class="status-dot pulsing"></span>
+          <span class="status-txt">AVAILABLE FOR CONTRACT</span>
+        </div>
+      </div>
+      <!-- Scroll Indicator Marker (Slides along the ruler) -->
+      <div id="ruler-marker">
+        <div class="marker-pin"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="workspace">
+
+    <!-- HERO SECTION -->
+    <section id="hero" class="hero-section">
+      <!-- Grid Paper overlay handled in CSS -->
+      
+      <div class="hero-container">
+        <!-- Hero Meta Badges -->
+        <div class="hero-meta-row">
+          <div class="hero-badge badge-blue rotated-left">
+            <span>[ ROLE ]</span>
+            <strong>VISUAL CRAFTSMAN</strong>
+          </div>
+          <div class="hero-badge badge-yellow rotated-right">
+            <span>[ LOCATION ]</span>
+            <strong>BASED IN INDIA,<br>WORKING WORLDWIDE</strong>
+          </div>
+        </div>
+
+        <!-- Hero Title Frame (Designer Draft Board) -->
+        <div class="hero-title-frame">
+          <div class="frame-circle tl"></div>
+          <div class="frame-circle tc"></div>
+          <div class="frame-circle tr"></div>
+          <div class="frame-circle lc"></div>
+          <div class="frame-circle rc"></div>
+          <div class="frame-circle bl"></div>
+          <div class="frame-circle bc"></div>
+          <div class="frame-circle br"></div>
+          
+
+
+            <div class="hero-title-wrapper">
+              <h1 class="hero-title-logo-wrap">
+                <img src="assets/hero_logo.webp?v=2.0.0" alt="parth Design" class="hero-logo-img critical-asset" decoding="async">
+              </h1>
+              
+              <!-- Scroll-Driven Animated Mascot -->
+              <div class="hero-mascot-container">
+                <svg id="mascot-svg" viewBox="0 0 200 200">
+                  <!-- Frame 1 -->
+                  <g class="mascot-frame active" id="mascot-frame-1">
+                    <!-- Outer stroke -->
+                    <circle cx="60" cy="50" r="25" fill="none" stroke="#111111" stroke-width="4.5" />
+                    <circle cx="140" cy="50" r="25" fill="none" stroke="#111111" stroke-width="4.5" />
+                    <circle cx="100" cy="115" r="60" fill="none" stroke="#111111" stroke-width="4.5" />
+                    <!-- Outer fill -->
+                    <circle cx="60" cy="50" r="25" fill="var(--color-blue)" />
+                    <circle cx="140" cy="50" r="25" fill="var(--color-blue)" />
+                    <circle cx="100" cy="115" r="60" fill="var(--color-blue)" />
+                    <!-- Inner details -->
+                    <circle cx="60" cy="50" r="18" fill="#F7F5F0" stroke="#111111" stroke-width="4.5" />
+                    <circle cx="60" cy="50" r="11" fill="var(--color-yellow)" stroke="#111111" stroke-width="4.5" />
+                    <circle cx="60" cy="50" r="5" fill="#111111" />
+                    <circle cx="140" cy="50" r="18" fill="#F7F5F0" stroke="#111111" stroke-width="4.5" />
+                    <circle cx="140" cy="50" r="11" fill="var(--color-yellow)" stroke="#111111" stroke-width="4.5" />
+                    <circle cx="140" cy="50" r="5" fill="#111111" />
+                    <circle cx="100" cy="115" r="48" fill="#F7F5F0" stroke="#111111" stroke-width="4.5" />
+                    <circle cx="100" cy="115" r="36" fill="var(--color-yellow)" stroke="#111111" stroke-width="4.5" />
+                    <circle cx="100" cy="115" r="24" fill="#F7F5F0" stroke="#111111" stroke-width="4.5" />
+                    <circle cx="100" cy="115" r="12" fill="#111111" />
+                  </g>
+                  <!-- Frame 2 -->
+                  <g class="mascot-frame" id="mascot-frame-2">
+                    <circle cx="60" cy="50" r="25" fill="none" stroke="#111111" stroke-width="4.5" />
+                    <circle cx="140" cy="50" r="25" fill="none" stroke="#111111" stroke-width="4.5" />
+                    <circle cx="100" cy="115" r="60" fill="none" stroke="#111111" stroke-width="4.5" />
+                    <circle cx="60" cy="50" r="25" fill="var(--color-blue)" />
+                    <circle cx="140" cy="50" r="25" fill="var(--color-blue)" />
+                    <circle cx="100" cy="115" r="60" fill="var(--color-blue)" />
+                    <circle cx="60" cy="50" r="17" fill="#F7F5F0" stroke="#111111" stroke-width="4.5" />
+                    <circle cx="60" cy="50" r="9" fill="#111111" />
+                    <circle cx="140" cy="50" r="17" fill="#F7F5F0" stroke="#111111" stroke-width="4.5" />
+                    <circle cx="140" cy="50" r="9" fill="#111111" />
+                    <circle cx="100" cy="115" r="46" fill="#F7F5F0" stroke="#111111" stroke-width="4.5" />
+                    <circle cx="100" cy="115" r="32" fill="var(--color-yellow)" stroke="#111111" stroke-width="4.5" />
+                    <circle cx="100" cy="115" r="16" fill="#111111" />
+                  </g>
+                  <!-- Frame 3 -->
+                  <g class="mascot-frame" id="mascot-frame-3">
+                    <circle cx="60" cy="50" r="25" fill="none" stroke="#111111" stroke-width="4.5" />
+                    <circle cx="140" cy="50" r="25" fill="none" stroke="#111111" stroke-width="4.5" />
+                    <circle cx="100" cy="115" r="60" fill="none" stroke="#111111" stroke-width="4.5" />
+                    <circle cx="60" cy="50" r="25" fill="var(--color-blue)" />
+                    <circle cx="140" cy="50" r="25" fill="var(--color-blue)" />
+                    <circle cx="100" cy="115" r="60" fill="var(--color-blue)" />
+                    <circle cx="60" cy="50" r="15" fill="var(--color-yellow)" stroke="#111111" stroke-width="4.5" />
+                    <circle cx="140" cy="50" r="15" fill="var(--color-yellow)" stroke="#111111" stroke-width="4.5" />
+                    <circle cx="100" cy="115" r="42" fill="#F7F5F0" stroke="#111111" stroke-width="4.5" />
+                    <circle cx="100" cy="115" r="22" fill="var(--color-yellow)" stroke="#111111" stroke-width="4.5" />
+                  </g>
+                  <!-- Frame 4 -->
+                  <g class="mascot-frame" id="mascot-frame-4">
+                    <circle cx="60" cy="50" r="25" fill="none" stroke="#111111" stroke-width="4.5" />
+                    <circle cx="140" cy="50" r="25" fill="none" stroke="#111111" stroke-width="4.5" />
+                    <circle cx="100" cy="115" r="60" fill="none" stroke="#111111" stroke-width="4.5" />
+                    <circle cx="60" cy="50" r="25" fill="var(--color-blue)" />
+                    <circle cx="140" cy="50" r="25" fill="var(--color-blue)" />
+                    <circle cx="100" cy="115" r="60" fill="var(--color-blue)" />
+                    <circle cx="60" cy="50" r="13" fill="#F7F5F0" stroke="#111111" stroke-width="4.5" />
+                    <circle cx="140" cy="50" r="13" fill="#F7F5F0" stroke="#111111" stroke-width="4.5" />
+                    <circle cx="100" cy="115" r="38" fill="#F7F5F0" stroke="#111111" stroke-width="4.5" />
+                  </g>
+                  <!-- Frame 5 -->
+                  <g class="mascot-frame" id="mascot-frame-5">
+                    <circle cx="60" cy="50" r="25" fill="none" stroke="#111111" stroke-width="4.5" />
+                    <circle cx="140" cy="50" r="25" fill="none" stroke="#111111" stroke-width="4.5" />
+                    <circle cx="100" cy="115" r="60" fill="none" stroke="#111111" stroke-width="4.5" />
+                    <circle cx="60" cy="50" r="25" fill="var(--color-blue)" />
+                    <circle cx="140" cy="50" r="25" fill="var(--color-blue)" />
+                    <circle cx="100" cy="115" r="60" fill="var(--color-blue)" />
+                    <circle cx="100" cy="115" r="25" fill="var(--color-yellow)" stroke="#111111" stroke-width="4.5" />
+                  </g>
+                  <!-- Frame 6 -->
+                  <g class="mascot-frame" id="mascot-frame-6">
+                    <circle cx="60" cy="50" r="23" fill="none" stroke="#111111" stroke-width="4.5" />
+                    <circle cx="140" cy="50" r="23" fill="none" stroke="#111111" stroke-width="4.5" />
+                    <circle cx="100" cy="115" r="60" fill="none" stroke="#111111" stroke-width="4.5" />
+                    <circle cx="60" cy="50" r="23" fill="#F7F5F0" />
+                    <circle cx="140" cy="50" r="23" fill="#F7F5F0" />
+                    <circle cx="100" cy="115" r="60" fill="#F7F5F0" />
+                  </g>
+                  <!-- Frame 7 -->
+                  <g class="mascot-frame" id="mascot-frame-7">
+                    <circle cx="62" cy="54" r="20" fill="none" stroke="#111111" stroke-width="4.5" />
+                    <circle cx="138" cy="54" r="20" fill="none" stroke="#111111" stroke-width="4.5" />
+                    <circle cx="100" cy="115" r="60" fill="none" stroke="#111111" stroke-width="4.5" />
+                    <circle cx="62" cy="54" r="20" fill="#F7F5F0" />
+                    <circle cx="138" cy="54" r="20" fill="#F7F5F0" />
+                    <circle cx="100" cy="115" r="60" fill="#F7F5F0" />
+                  </g>
+                  <!-- Frame 8 -->
+                  <g class="mascot-frame" id="mascot-frame-8">
+                    <circle cx="64" cy="58" r="17" fill="none" stroke="#111111" stroke-width="4.5" />
+                    <circle cx="136" cy="58" r="17" fill="none" stroke="#111111" stroke-width="4.5" />
+                    <circle cx="100" cy="115" r="60" fill="none" stroke="#111111" stroke-width="4.5" />
+                    <circle cx="64" cy="58" r="17" fill="#F7F5F0" />
+                    <circle cx="136" cy="58" r="17" fill="#F7F5F0" />
+                    <circle cx="100" cy="115" r="60" fill="#F7F5F0" />
+                  </g>
+                </svg>
+              </div>
+            </div>
+            
+            <!-- Draggable Desktop Items / Stickers placed inside frame to align with corners -->
+            <div class="desktop-items">
+              <!-- Sticky Note 1 (Yellow, top-left) -->
+              <div class="draggable-item sticky-note note-yellow" style="top: -30px; left: -110px;">
+                <div class="item-pin"></div>
+                <div class="note-header">
+                  <span class="note-dots">•••</span>
+                </div>
+                <div class="note-body">
+                  <p class="handwritten">
+                    Hey there!<br>
+                    Feel free to snoop around,<br>
+                    move a few things,<br>
+                    and if something catches your eye<br>
+                    we should probably talk.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Sticky Note 2 (Pink TODO, bottom-right) -->
+              <div class="draggable-item sticky-note note-pink" style="top: 380px; left: calc(100% - 200px);">
+                <div class="item-tape"></div>
+                <div class="note-body">
+                  <p class="monospace-caps">TO DO:</p>
+                  <ul class="todo-list">
+                    <li><input type="checkbox" id="todo-behance" checked> <label for="todo-behance">Stalked Behance</label></li>
+                    <li><input type="checkbox" id="todo-liked" checked> <label for="todo-liked">Liked The Work</label></li>
+                    <li><input type="checkbox" id="todo-email"> <label for="todo-email">Sent The Email</label></li>
+                  </ul>
+                </div>
+              </div>
+
+              <!-- Sticker 1 (Star, middle-right) -->
+              <div class="draggable-item sticker sticker-star" style="top: 200px; left: calc(100% - 70px);">
+                <div class="sticker-tooltip">yeah I know my work is AMAZING</div>
+                <svg width="80" height="80" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M40 5L49 29L75 29L54 44L62 68L40 53L18 68L26 44L5 29L31 29L40 5Z" fill="#38B6FF" stroke="black" stroke-width="3" stroke-linejoin="round"/>
+                </svg>
+                <span class="sticker-label handwritten">AMAZING!</span>
+              </div>
+
+
+
+              <!-- Polaroid Photo (Self-portrait, bottom-left) -->
+              <div class="draggable-item polaroid-frame" style="top: 380px; left: -130px;">
+                <div class="polaroid-tape"></div>
+                <div class="polaroid-photo-wrapper">
+                  <img src="assets/portrait.webp?v=2.0.0" alt="Parth" class="polaroid-img critical-asset" decoding="async">
+                </div>
+                <div class="polaroid-caption handwritten">
+                  Parth (Self-portrait)
+                </div>
+              </div>
+            </div>
+          </div>
+
+        <div class="hero-cta-row">
+          <div class="sketchy-arrow-container">
+            <svg class="sketchy-arrow" width="120" height="60" viewBox="0 0 120 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M5 45 C 30 35, 60 15, 95 20" stroke="black" stroke-width="3" stroke-linecap="round" fill="none"/>
+              <path d="M85 10 C 90 15, 95 20, 95 20 C 95 20, 85 28, 80 32" stroke="black" stroke-width="3" stroke-linecap="round" fill="none"/>
+            </svg>
+            <span class="arrow-caption">DRAG STUFF AROUND!</span>
+          </div>
+          <a href="#work" class="btn btn-primary btn-huge btn-rotate-1">
+            VIEW WORKS <span class="btn-arrow">→</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ABOUT SECTION -->
+    <section id="about" class="about-section">
+
+
+      <div class="about-container">
+        
+        <!-- Center content area -->
+        <div class="about-center-content">
+          
+          <!-- Handdrawn 'about me!' tag -->
+          <div class="about-tagline-wrap">
+            <div class="about-tagline handwritten">about me!</div>
+            <svg class="tagline-underline" width="200" height="26" viewBox="0 0 200 26" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M5 6 C 55 13, 115 1, 195 7 C 115 4, 55 16, 5 6 Z" fill="currentColor"/>
+              <path d="M10 14 C 60 21, 120 9, 190 15 C 120 12, 60 24, 10 14 Z" fill="currentColor"/>
+            </svg>
+          </div>
+          <!-- Figma-style "what's up" box -->
+          <div class="about-box">
+            <div class="box-handle tl"></div>
+            <div class="box-handle tr"></div>
+            <div class="box-handle bl"></div>
+            <div class="box-handle br"></div>
+            yo.
+          </div>
+
+          <!-- Centered Big Headline -->
+          <h2 class="about-statement">
+            I'm Parth, <img src="assets/avatar_sticker.webp?v=2.0.0" class="about-inline-avatar critical-asset" alt="Parth" decoding="async"> a visual craftsman in Delhi, NCR who gets excited <span class="about-inline-icon yellow-cross"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4.5" xmlns="http://www.w3.org/2000/svg"><path d="M6 6L18 18M18 6L6 18" stroke-linecap="round"/></svg></span> about building brands, interfaces, and stories feel alive <span class="about-inline-icon pink-hourglass"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M5 3H19V6H17C17 9.3 14.3 12 11 12C14.3 12 17 14.7 17 18H19V21H5V18H7C7 14.7 9.7 12 13 12C9.7 12 7 9.3 7 6H5V3Z"/></svg></span>.
+          </h2>
+
+          <!-- Centered Skills grid -->
+          <div class="about-skills-grid">
+            <!-- Row 1 -->
+            <div class="about-skills-row">
+              <a href="https://www.instagram.com/parthshringii?igsh=bXJqcDhoMWVpcHg%3D&utm_source=qr" target="_blank" class="skill-pill yellow">instagram</a>
+              <a href="https://www.instagram.com/parthshringii?igsh=bXJqcDhoMWVpcHg%3D&utm_source=qr" target="_blank" class="skill-stamp yellow-solid" aria-label="Instagram Profile">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                </svg>
+              </a>
+              <a href="https://www.linkedin.com/in/parth-shringi-5a56012a0?utm_source=share_via&utm_content=profile&utm_medium=member_ios" target="_blank" class="skill-pill green">linkedin</a>
+              <a href="https://www.linkedin.com/in/parth-shringi-5a56012a0?utm_source=share_via&utm_content=profile&utm_medium=member_ios" target="_blank" class="skill-stamp green-solid" aria-label="LinkedIn Profile">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                  <rect x="2" y="9" width="4" height="12"></rect>
+                  <circle cx="4" cy="4" r="2"></circle>
+                </svg>
+              </a>
+            </div>
+            <!-- Row 2 -->
+            <div class="about-skills-row">
+              <a href="https://www.behance.net/parthshringi/projects" target="_blank" class="skill-pill pink">behance</a>
+              <a href="https://www.behance.net/parthshringi/projects" target="_blank" class="skill-stamp pink-solid" aria-label="Behance Portfolio">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M8.2 5h-3.6v14h3.6c2.5 0 4.4-1.6 4.4-4.5 0-1.9-1-3.2-2.7-3.7 1.3-.5 2.1-1.7 2.1-3.3C12 7.6 10.2 5 8.2 5zm-1.1 2.5h1.1c1 0 1.6.6 1.6 1.5S9.2 10.5 8.2 10.5h-1.1V7.5zm0 5.5h1.3c1.1 0 1.8.6 1.8 1.7s-.7 1.8-1.8 1.8h-1.3V13z"/>
+                  <path d="M17.3 9.5c-2.4 0-4.1 1.7-4.1 4.5s1.7 4.5 4.1 4.5c2 0 3.4-1.2 3.8-3h-2.1c-.3.6-.8 1-1.7 1-1.1 0-1.8-.7-1.9-1.9h5.8c.1-.4.1-.8.1-1.2C21.4 11.2 19.7 9.5 17.3 9.5zm-1.9 3.2c.1-1 0.8-1.7 1.9-1.7s1.7.7 1.8 1.7h-3.7z"/>
+                  <rect x="14.5" y="7" width="5.5" height="1.5"/>
+                </svg>
+              </a>
+              <a href="mailto:shringi.parth11@gmail.com" class="skill-pill blue">gmail</a>
+              <a href="mailto:shringi.parth11@gmail.com" class="skill-stamp blue-solid" aria-label="Email Me">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                  <polyline points="22,6 12,13 2,6"></polyline>
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+
+
+
+      </div>
+    </section>
+
+
+    <!-- FEATURED WORK SECTION -->
+    <section id="work" class="work-section">
+      <!-- Centered Header content area to match About section -->
+      <div class="work-header-content">
+        <!-- Handwritten section tagline -->
+        <div class="work-tagline-wrap">
+          <div class="work-tagline">explore my work</div>
+          <svg class="tagline-underline" width="200" height="26" viewBox="0 0 200 26" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M5 6 C 55 13, 115 1, 195 7 C 115 4, 55 16, 5 6 Z" fill="currentColor"/>
+            <path d="M10 14 C 60 21, 120 9, 190 15 C 120 12, 60 24, 10 14 Z" fill="currentColor"/>
+          </svg>
+        </div>
+
+        <!-- Figma-style "Hardwork" box -->
+        <div class="about-box">
+          <div class="box-handle tl"></div>
+          <div class="box-handle tr"></div>
+          <div class="box-handle bl"></div>
+          <div class="box-handle br"></div>
+          Hardwork.
+        </div>
+      </div>
+
+      <div class="work-container">
+        
+        <!-- Project 1: PiggyPath (Purple) -->
+        <article class="project-folder" style="--i: 0; --folder-color: var(--color-purple); --tag-bg: #FFFFFF; --tag-color: var(--color-purple); --handle-bg: var(--color-purple);" data-project-id="1">
+          <div class="folder-header">
+            <div class="folder-tab">
+              <svg class="tab-bg" viewBox="0 0 100 100" preserveAspectRatio="none">
+                <polygon points="0,100 12,0 88,0 100,100" fill="var(--folder-color)"/>
+                <polyline points="0,100 12,0 88,0 100,100" fill="none" stroke="var(--color-border)" stroke-width="3"/>
+              </svg>
+              <div class="tab-content">
+                <svg class="tab-icon" width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M4 18h3v-4H4v4zm5 0h3V10H9v8zm5 0h3V6h-3v12zm5 0h3V2h-3v16z"/>
+                </svg>
+                <span class="tab-text">PROJECT 01</span>
+              </div>
+            </div>
+          </div>
+          <div class="folder-body">
+            <div class="folder-content">
+              <div class="project-info">
+                <div class="project-details">
+                  <span class="project-date">● OCTOBER 2025</span>
+                  <h3 class="project-title">PiggyPath</h3>
+                  <p class="project-desc">A modern edtech platform focused on building smarter financial habits</p>
+                  <a href="case-study/piggypath.html" class="view-project-link">VIEW PROJECT ↗</a>
+                </div>
+                <div class="project-tags">
+                  <span class="folder-tag">EDTECH</span>
+                  <span class="folder-tag">WORKFLOW DESIGN</span>
+                </div>
+              </div>
+              <div class="project-visual">
+                <div class="visual-container">
+                  <div class="visual-handle tl"></div>
+                  <div class="visual-handle tr"></div>
+                  <div class="visual-handle bl"></div>
+                  <div class="visual-handle br"></div>
+                  <img src="assets/project_piggypath_cover.webp?v=3.0.0" alt="PiggyPath Mockup" class="visual-img critical-asset" decoding="async">
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 2: Tez Filam (Vibrant Red) -->
+        <article class="project-folder" style="--i: 1; --folder-color: var(--color-red); --tag-bg: #FFFFFF; --tag-color: var(--color-red); --handle-bg: var(--color-red);" data-project-id="2">
+          <div class="folder-header">
+            <div class="folder-tab">
+              <svg class="tab-bg" viewBox="0 0 100 100" preserveAspectRatio="none">
+                <polygon points="0,100 12,0 88,0 100,100" fill="var(--folder-color)"/>
+                <polyline points="0,100 12,0 88,0 100,100" fill="none" stroke="var(--color-border)" stroke-width="3"/>
+              </svg>
+              <div class="tab-content">
+                <svg class="tab-icon" width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M4 18h3v-4H4v4zm5 0h3V10H9v8zm5 0h3V6h-3v12zm5 0h3V2h-3v16z"/>
+                </svg>
+                <span class="tab-text">PROJECT 02</span>
+              </div>
+            </div>
+          </div>
+          <div class="folder-body">
+            <div class="folder-content">
+              <div class="project-info">
+                <div class="project-details">
+                  <span class="project-date">● JULY 2026</span>
+                  <h3 class="project-title">Tez Filam</h3>
+                  <p class="project-desc">A gritty music identity exploring street culture, nostalgia, and cinematic design.</p>
+                  <a href="case-study/tez-filam.html" class="view-project-link">VIEW PROJECT ↗</a>
+                </div>
+                <div class="project-tags">
+                  <span class="folder-tag">ART DIRECTION</span>
+                  <span class="folder-tag">MUSIC BRANDING</span>
+                </div>
+              </div>
+              <div class="project-visual">
+                <div class="visual-container">
+                  <div class="visual-handle tl"></div>
+                  <div class="visual-handle tr"></div>
+                  <div class="visual-handle bl"></div>
+                  <div class="visual-handle br"></div>
+                  <img src="assets/tez_filam_cover.webp" alt="Tez Filam Mockup" class="visual-img" loading="lazy" decoding="async">
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 3: Locale (Vibrant Orange) -->
+        <article class="project-folder" style="--i: 2; --folder-color: #e5432e; --tag-bg: #FFFFFF; --tag-color: #e5432e; --handle-bg: #e5432e;" data-project-id="3">
+          <div class="folder-header">
+            <div class="folder-tab">
+              <svg class="tab-bg" viewBox="0 0 100 100" preserveAspectRatio="none">
+                <polygon points="0,100 12,0 88,0 100,100" fill="var(--folder-color)"/>
+                <polyline points="0,100 12,0 88,0 100,100" fill="none" stroke="var(--color-border)" stroke-width="3"/>
+              </svg>
+              <div class="tab-content">
+                <svg class="tab-icon" width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                  <!-- Map Pin Icon -->
+                  <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+                </svg>
+                <span class="tab-text">PROJECT 03</span>
+              </div>
+            </div>
+          </div>
+          <div class="folder-body">
+            <div class="folder-content">
+              <div class="project-info">
+                <div class="project-details">
+                  <span class="project-date">● FEBRUARY 2026</span>
+                  <h3 class="project-title">Locale</h3>
+                  <p class="project-desc">A community-driven travel brand that connects travelers with local hosts to create authentic experiences through people, culture, and shared memories.</p>
+                  <a href="case-study/locale.html" class="view-project-link">VIEW PROJECT ↗</a>
+                </div>
+                <div class="project-tags">
+                  <span class="folder-tag">BRAND IDENTITY</span>
+                  <span class="folder-tag">VISUAL IDENTITY</span>
+                </div>
+              </div>
+              <div class="project-visual">
+                <div class="visual-container">
+                  <div class="visual-handle tl"></div>
+                  <div class="visual-handle tr"></div>
+                  <div class="visual-handle bl"></div>
+                  <div class="visual-handle br"></div>
+                  <img src="assets/locale_cover.webp" alt="Locale Mobile App Mockup" class="visual-img" style="object-position: 75% center;" loading="lazy" decoding="async">
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 4: Neero (Mascot Yellow) -->
+        <article class="project-folder" style="--i: 3; --folder-color: #fff49d; --tag-bg: #FFFFFF; --tag-color: #fff49d; --handle-bg: #FFFFFF;" data-project-id="4">
+          <div class="folder-header">
+            <div class="folder-tab">
+              <svg class="tab-bg" viewBox="0 0 100 100" preserveAspectRatio="none">
+                <polygon points="0,100 12,0 88,0 100,100" fill="var(--folder-color)"/>
+                <polyline points="0,100 12,0 88,0 100,100" fill="none" stroke="var(--color-border)" stroke-width="3"/>
+              </svg>
+              <div class="tab-content">
+                <svg class="tab-icon" width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H7c0-2.76 2.24-5 5-5s5 2.24 5 5c0 1.04-.42 1.99-1.07 2.75z"/>
+                </svg>
+                <span class="tab-text">PROJECT 04</span>
+              </div>
+            </div>
+          </div>
+          <div class="folder-body">
+            <div class="folder-content">
+              <div class="project-info">
+                <div class="project-details">
+                  <span class="project-date">● MARCH 2026</span>
+                  <h3 class="project-title">Neero</h3>
+                  <p class="project-desc">A mascot identity designed for a student-led design festival.</p>
+                  <a href="case-study/neero.html" class="view-project-link">VIEW PROJECT ↗</a>
+                </div>
+                <div class="project-tags">
+                  <span class="folder-tag">MASCOT DESIGN</span>
+                  <span class="folder-tag">CHARACTER DESIGN</span>
+                </div>
+              </div>
+              <div class="project-visual">
+                <div class="visual-container">
+                  <div class="visual-handle tl"></div>
+                  <div class="visual-handle tr"></div>
+                  <div class="visual-handle bl"></div>
+                  <div class="visual-handle br"></div>
+                  <img src="assets/neerocover.webp" alt="Neero Mascot Mockup" class="visual-img" loading="lazy" decoding="async">
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+
+        <!-- Project 5: Inglu Website Redesign (Vibrant Blue) -->
+        <article class="project-folder folder-dark" style="--i: 4; --folder-color: #1f3dd8; --tag-bg: #FFFFFF; --tag-color: #1f3dd8; --handle-bg: #FFFFFF;" data-project-id="5">
+          <div class="folder-header">
+            <div class="folder-tab">
+              <svg class="tab-bg" viewBox="0 0 100 100" preserveAspectRatio="none">
+                <polygon points="0,100 12,0 88,0 100,100" fill="var(--folder-color)"/>
+                <polyline points="0,100 12,0 88,0 100,100" fill="none" stroke="var(--color-border)" stroke-width="3"/>
+              </svg>
+              <div class="tab-content">
+                <svg class="tab-icon" width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M4 18h3v-4H4v4zm5 0h3V10H9v8zm5 0h3V6h-3v12zm5 0h3V2h-3v16z"/>
+                </svg>
+                <span class="tab-text">PROJECT 05</span>
+              </div>
+            </div>
+          </div>
+          <div class="folder-body">
+            <div class="folder-content">
+              <div class="project-info">
+                <div class="project-details">
+                  <span class="project-date">● DEC 5, 2025</span>
+                  <h3 class="project-title">Inglu Website Redesign</h3>
+                  <p class="project-desc">Redesigning Inglu's website to better communicate its mission and growing ecosystem.</p>
+                  <a href="case-study/inglu-redesign.html" class="view-project-link">VIEW PROJECT ↗</a>
+                </div>
+                <div class="project-tags">
+                  <span class="folder-tag">RESPONSIVE LAYOUTS</span>
+                  <span class="folder-tag">UX/UI REDESIGN</span>
+                </div>
+              </div>
+              <div class="project-visual">
+                <div class="visual-container">
+                  <div class="visual-handle tl"></div>
+                  <div class="visual-handle tr"></div>
+                  <div class="visual-handle bl"></div>
+                  <div class="visual-handle br"></div>
+                  <img src="assets/Inglu_cover.webp" alt="Inglu Website Redesign Mockup" class="visual-img" loading="lazy" decoding="async">
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Explore All Projects Button -->
+      <div class="work-more-btn-wrap">
+        <div class="btn-attention-wrap">
+          <a href="projects.html" class="btn btn-primary btn-huge">
+            <span>explore all my projects</span>
+            <span class="btn-arrow">→</span>
+          </a>
+          <!-- Handwritten helper pointer overlapping the button -->
+          <div class="btn-handwritten-note handwritten">
+            <span>5+ archive projects</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- CURRENT QUESTS SECTION -->
+    <section id="quests" class="quests-section">
+      <div class="quests-container">
+        <div class="quests-intro text-center">
+          <p class="quests-handwritten-intro handwritten">what I'm obsessed with right now</p>
+        </div>
+
+        <div class="quests-board">
+          <!-- Quest Card 1 -->
+          <div class="quest-card note-yellow tilt-left">
+            <div class="quest-tape"></div>
+            <div class="quest-header">
+              <span class="quest-num">QUEST #01</span>
+              <span class="quest-status tag-in-progress">IN PROGRESS</span>
+            </div>
+            <div class="quest-content">
+              <h3 class="quest-card-title">MUSIC LABEL TYCOON</h3>
+              <p>Building a music label tycoon game.</p>
+            </div>
+          </div>
+
+          <!-- Quest Card 2 -->
+          <div class="quest-card note-blue tilt-right">
+            <div class="quest-tape"></div>
+            <div class="quest-header">
+              <span class="quest-num">QUEST #02</span>
+              <span class="quest-status tag-experimenting">EXPERIMENTING</span>
+            </div>
+            <div class="quest-content">
+              <h3 class="quest-card-title">MOTION DESIGN</h3>
+              <p>Exploring motion design and interactive experiences.</p>
+            </div>
+          </div>
+
+          <!-- Quest Card 3 -->
+          <div class="quest-card note-pink tilt-left-small">
+            <div class="quest-tape"></div>
+            <div class="quest-header">
+              <span class="quest-num">QUEST #03</span>
+              <span class="quest-status tag-ongoing">ONGOING</span>
+            </div>
+            <div class="quest-content">
+              <h3 class="quest-card-title">INTERACTIVE BRANDS</h3>
+              <p>Turning ideas into brands people remember.</p>
+            </div>
+          </div>
+
+          <!-- Quest Card 4 -->
+          <div class="quest-card note-green tilt-right-small">
+            <div class="quest-tape"></div>
+            <div class="quest-header">
+              <span class="quest-num">QUEST #04</span>
+              <span class="quest-status tag-leveling-up">LEVELING UP</span>
+            </div>
+            <div class="quest-content">
+              <h3 class="quest-card-title">GAME DESIGN</h3>
+              <p>Learning game design, storytelling, and world-building.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- CURSOR DODGE SECTION -->
+    <section id="game" class="game-section">
+      <div class="game-intro text-center">
+        <p class="game-handwritten handwritten">don't get hit.</p>
+        <h2 class="game-title">CURSOR DODGE</h2>
+      </div>
+
+      <div class="game-box-wrapper">
+        <div class="game-cabinet" id="game-cabinet">
+          <!-- Game HUD -->
+          <div class="game-hud">
+            <div class="hud-item score-wrap">
+              <span class="hud-label monospace-caps">SCORE:</span>
+              <span id="game-score" class="hud-value font-bold">0</span>
+            </div>
+            <div class="hud-item best-wrap">
+              <span class="hud-label monospace-caps">BEST SCORE:</span>
+              <span id="game-best" class="hud-value font-bold">0</span>
+            </div>
+          </div>
+
+          <!-- Game Screen -->
+          <div class="game-screen-wrapper">
+            <canvas id="game-canvas" width="740" height="340"></canvas>
+            
+            <!-- Game Over / Start Overlay -->
+            <div class="game-overlay" id="game-overlay">
+              <div class="overlay-content">
+                <div class="overlay-title monospace-caps" id="overlay-title">CURSOR DODGE</div>
+                <p class="overlay-instructions handwritten" id="overlay-instructions">Dodge the office supplies using your cursor.</p>
+                <button class="btn btn-game-start" id="game-start-btn">TAP TO START</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- CONTACT SECTION -->
+    <section id="contact" class="contact-section matchbox-pad">
+      <div class="matchbox-container">
+        <!-- Hero Text -->
+        <div class="contact-hero-wrap">
+          <div class="contact-subtitle">IT'S A</div>
+          <h2 class="contact-title">
+            MATCH<span class="matchstick-dot-container">.<svg class="dot-matchstick-svg" viewBox="0 0 60 190" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Shadow (slanted grey line) -->
+                <rect x="28" y="15" width="10" height="130" fill="rgba(0,0,0,0.08)"/>
+                <!-- Matchstick body (Wood) -->
+                <rect x="25" y="10" width="10" height="130" fill="#F3DCA3" stroke="#1A1A1A" stroke-width="3.5"/>
+                <!-- Wood grain lines -->
+                <line x1="28" y1="20" x2="28" y2="135" stroke="#CBB170" stroke-width="1.5"/>
+                <line x1="32" y1="15" x2="32" y2="125" stroke="#CBB170" stroke-width="1.5"/>
+                <!-- Match Head (bulbous sulfur tip at the bottom, acting as the dot) -->
+                <path d="M 18 135 C 14 135, 12 142, 12 152 C 12 165, 20 172, 30 172 C 40 172, 48 165, 48 152 C 48 142, 46 135, 42 135 C 37 135, 36 142, 30 142 C 24 142, 23 135, 18 135 Z" fill="var(--color-pink)" stroke="#1A1A1A" stroke-width="3.5" stroke-linejoin="round"/>
+                <!-- Dimension/shine highlight on match head -->
+                <path d="M 20 145 C 17 145, 17 150, 17 155" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" fill="none"/>
+              </svg></span>
+          </h2>
+        </div>
+        
+        <!-- Supporting Copy -->
+        <div class="contact-tagline handwritten">
+          You made it this far.<br>
+          We should probably <span class="talk-wrap">talk<svg class="talk-underline" viewBox="0 0 60 10" fill="none"><path d="M3 3 C 20 6, 40 2, 57 4 M 6 7 C 22 9, 38 6, 54 7" stroke="var(--color-pink)" stroke-width="2.5" stroke-linecap="round" fill="none"/></svg></span>.
+        </div>
+
+        <!-- CTA Button Container -->
+        <div class="match-cta-composite">
+          <div class="cta-button-container">
+            <a href="mailto:shringi.parth11@gmail.com" class="btn btn-match-email btn-huge">
+              SEND EMAIL →
+            </a>
+          </div>
+        </div>
+
+        <!-- Social Links (Vintage Matchbox Side Labels) -->
+        <div class="vintage-labels-row">
+          <!-- Instagram -->
+          <a href="https://www.instagram.com/parthshringii?igsh=bXJqcDhoMWVpcHg%3D&utm_source=qr" target="_blank" data-url="https://www.instagram.com/parthshringii?igsh=bXJqcDhoMWVpcHg%3D&utm_source=qr" class="matchbox-side-label label-instagram tilt-left">
+            <svg class="label-bg" viewBox="0 0 180 54" preserveAspectRatio="none">
+              <path d="M 0,0 L 180,0 L 180,19 A 8,8 0 0,0 180,35 L 180,54 L 0,54 L 0,35 A 8,8 0 0,0 0,19 Z" fill="var(--color-pink)" stroke="#1A1A1A" stroke-width="3"/>
+            </svg>
+            <div class="label-content">
+              <span class="label-icon">✦</span>
+              <span>INSTAGRAM</span>
+              <span class="label-icon">✦</span>
+            </div>
+          </a>
+
+          <!-- Behance -->
+          <a href="https://www.behance.net/parthshringi/projects" target="_blank" data-url="https://www.behance.net/parthshringi/projects" class="matchbox-side-label label-behance tilt-right">
+            <svg class="label-bg" viewBox="0 0 180 54" preserveAspectRatio="none">
+              <path d="M 0,0 L 180,0 L 180,19 A 8,8 0 0,0 180,35 L 180,54 L 0,54 L 0,35 A 8,8 0 0,0 0,19 Z" fill="var(--color-blue)" stroke="#1A1A1A" stroke-width="3"/>
+            </svg>
+            <div class="label-content">
+              <span class="label-icon">✦</span>
+              <span>BEHANCE</span>
+              <span class="label-icon">✦</span>
+            </div>
+          </a>
+
+          <!-- LinkedIn -->
+          <a href="https://www.linkedin.com/in/parth-shringi-5a56012a0?utm_source=share_via&utm_content=profile&utm_medium=member_ios" target="_blank" data-url="https://www.linkedin.com/in/parth-shringi-5a56012a0?utm_source=share_via&utm_content=profile&utm_medium=member_ios" class="matchbox-side-label label-linkedin tilt-left-small">
+            <svg class="label-bg" viewBox="0 0 180 54" preserveAspectRatio="none">
+              <path d="M 0,0 L 180,0 L 180,19 A 8,8 0 0,0 180,35 L 180,54 L 0,54 L 0,35 A 8,8 0 0,0 0,19 Z" fill="var(--color-yellow)" stroke="#1A1A1A" stroke-width="3"/>
+            </svg>
+            <div class="label-content">
+              <span class="label-icon">✦</span>
+              <span>LINKEDIN</span>
+              <span class="label-icon">✦</span>
+            </div>
+          </a>
+
+          <!-- Email -->
+          <a href="mailto:shringi.parth11@gmail.com" data-url="mailto:shringi.parth11@gmail.com" class="matchbox-side-label label-email tilt-right-small">
+            <svg class="label-bg" viewBox="0 0 180 54" preserveAspectRatio="none">
+              <path d="M 0,0 L 180,0 L 180,19 A 8,8 0 0,0 180,35 L 180,54 L 0,54 L 0,35 A 8,8 0 0,0 0,19 Z" fill="#F7F5F0" stroke="#1A1A1A" stroke-width="3"/>
+            </svg>
+            <div class="label-content">
+              <span class="label-icon">✦</span>
+              <span>EMAIL</span>
+              <span class="label-icon">✦</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+  <!-- Fullscreen Lightbox Viewer -->
+  <div id="lightbox" class="lightbox">
+    <div class="lightbox-content">
+      <button class="folder-close-btn" id="lightbox-close-btn" style="top: -20px; right: -20px;">CLOSE [X]</button>
+      <img id="lightbox-img" src="" alt="Enlarged Poster" class="lightbox-img">
+      <h3 id="lightbox-title" class="lightbox-title">Poster Title</h3>
+      <div id="lightbox-date" class="lightbox-date">Jan 2026</div>
+    </div>
+  </div>
+
+  <!-- GSAP Animations CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+  <!-- Interactive Script -->
+  <script src="script_v4_7_1.js"></script>
+  <script>console.log("PORTFOLIO VERSION 4.0.0 ACTIVE");</script>
+</body>
+</html>

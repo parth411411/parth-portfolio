@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Flappy Dragon — Case Study</title>
+  <meta name="description" content="Flappy Dragon Case Study - Retro arcade specs sheet & playable mini-game.">
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&family=Space+Grotesk:wght@400;500;700;900&family=Syne:wght@700;800&family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+  
+  <!-- CSS Stylesheet (Relative path) -->
+  <link rel="stylesheet" href="../main_v7_7_1.css">
+  <script>
+    (function() {
+      try {
+        var completed = sessionStorage.getItem('preloader_completed');
+        var isInternal = window.location.search.indexOf('internal_nav=true') !== -1 || 
+                         window.location.hash.indexOf('internal_nav=true') !== -1 ||
+                         (document.referrer && (
+                           document.referrer.indexOf('index.html') !== -1 || 
+                           document.referrer.indexOf('projects.html') !== -1 || 
+                           document.referrer.indexOf('case-study/') !== -1 ||
+                           document.referrer.indexOf('nudge-portfolio') !== -1 ||
+                           document.referrer.indexOf('archive') !== -1
+                         ));
+        if (completed === 'true' || isInternal || window.location.protocol === 'file:') {
+          document.documentElement.className += ' skip-preloader';
+          sessionStorage.setItem('preloader_completed', 'true');
+        }
+      } catch(e) {}
+    })();
+  </script>
+</head>
+<body class="is-loading cs-flappy-dragon-theme">
+  <!-- Premium System Assets Preloader -->
+  <div id="preloader">
+    <!-- Stickers -->
+    <div class="preloader-sticker note">
+      <div class="note-pin"></div>
+      <div style="font-size: 1.8rem; margin-top: 5px; color: #1A1A1A;">★</div>
+    </div>
+    <div class="preloader-sticker tape"></div>
+    <div class="preloader-sticker smiley" style="color: #1A1A1A;">☺</div>
+    <div class="preloader-sticker tag">
+      <div class="tag-pin"></div>
+      DESIGN
+    </div>
+    <div class="preloader-sticker stamp">
+      <div class="stamp-inner" style="color: #1A1A1A;">🌐</div>
+    </div>
+    <svg class="preloader-sticker loop-arrow" viewBox="0 0 100 100">
+      <path d="M20,20 Q50,90 75,50 T30,30" fill="none" stroke="#1A1A1A" stroke-width="5" stroke-linecap="round"/>
+      <path d="M22,38 L30,30 L38,38" fill="none" stroke="#1A1A1A" stroke-width="5" stroke-linecap="round"/>
+    </svg>
+
+    <!-- Main Content -->
+    <div class="preloader-content-wrap">
+      <div class="preloader-cursor-wrap">
+        <img src="../assets/custom_cursor.png" alt="Cursor Logo" class="preloader-cursor-logo">
+      </div>
+
+      <h1 class="preloader-title">Meet your <span class="highlight">guide.</span></h1>
+      <p class="preloader-subtitle">Everything here is meant to be explored.</p>
+      
+      <div class="preloader-status-text">Preparing the workspace...</div>
+
+      <!-- Neubrutalist Progress Box -->
+      <div class="preloader-progress-box">
+        <div class="preloader-progress-bar-bg">
+          <div class="preloader-bar"></div>
+        </div>
+        <span class="preloader-percentage">0%</span>
+      </div>
+    </div>
+  </div>
+ 
+  <!-- Custom Hand-drawn Cursor -->
+  <div id="custom-cursor">
+    <div class="cursor-visual"></div>
+  </div>
+ 
+  <!-- Ruler Sticky Navigation -->
+  <div id="app-container">
+  <header class="ruler-nav">
+    <div class="ruler-container">
+      <div class="ruler-ticks">
+        <div class="tick-marks"></div>
+      </div>
+      <div class="nav-content">
+        <a href="../index.html#work" class="nav-logo">
+          <span class="logo-txt"><span class="logo-txt-cursive">parth</span></span>
+        </a>
+        <nav class="nav-links">
+          <a href="../index.html#about" class="nav-item">01. ABOUT</a>
+          <a href="../index.html#work" class="nav-item">02. WORK</a>
+          <a href="../index.html#quests" class="nav-item">03. QUESTS</a>
+          <a href="../index.html#game" class="nav-item">04. CURSOR LAB</a>
+          <a href="../index.html#contact" class="nav-item">05. CONTACT</a>
+        </nav>
+        <div class="nav-status">
+          <span class="status-dot pulsing"></span>
+          <span class="status-txt">AVAILABLE FOR CONTRACT</span>
+        </div>
+      </div>
+      <div id="ruler-marker">
+        <div class="marker-pin"></div>
+      </div>
+    </div>
+  </header>
+ 
+  <!-- Main Workspace -->
+  <main class="workspace">
+    <div class="case-study-workspace">
+      
+      <!-- Hero Header (Centered Layout) -->
+      <section class="case-study-hero" style="display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; margin-bottom: 60px;">
+        <div class="case-study-meta" style="display: flex; flex-direction: column; align-items: center; text-align: center; max-width: 800px; margin: 0 auto; width: 100%;">
+          <span class="case-study-date">● MARCH 12, 2026</span>
+          <h1 class="case-study-title" style="text-align: center; margin-left: auto; margin-right: auto; font-family: var(--font-sans) !important; font-weight: 900 !important; font-size: clamp(2.8rem, 6.5vw, 5.5rem); line-height: 0.9; letter-spacing: -0.03em;">Flappy Dragon</h1>
+          <p class="case-study-desc" style="text-align: center; max-width: 650px; font-size: 1.25rem; line-height: 1.5; margin-bottom: 24px; margin-left: auto; margin-right: auto;">
+            A retro 8-bit game spec sheet and playable arcade machine cabinet simulation.
+          </p>
+          <div class="project-tags" style="display: flex; justify-content: center; gap: 10px; margin-bottom: 30px; width: 100%;">
+            <span class="folder-tag" style="background-color: #1A1A1A; color: #FFFFFF;">GAME DEV</span>
+            <span class="folder-tag" style="background-color: #1A1A1A; color: #FFFFFF;">RETRO ARCADE</span>
+          </div>
+        </div>
+      </section>
+ 
+      <!-- Arcade Spec Sheet Manual (Pinned Cardboard Layout) -->
+      <div class="case-study-visual" style="margin-bottom: 80px;">
+        <div class="visual-container arcade-spec-sheet">
+          <div class="visual-handle tl" style="background-color: var(--color-yellow);"></div>
+          <div class="visual-handle tr" style="background-color: var(--color-yellow);"></div>
+          <div class="visual-handle bl" style="background-color: var(--color-yellow);"></div>
+          <div class="visual-handle br" style="background-color: var(--color-yellow);"></div>
+          
+          <div class="sheet-binder-clips">
+            <div class="binder-clip left"></div>
+            <div class="binder-clip right"></div>
+          </div>
+          
+          <div class="spec-sheet-grid">
+            <!-- Left Column: CRT Game Screen Hero & Play CTA -->
+            <div class="spec-left">
+              <div class="crt-monitor-container">
+                <!-- Glowing CRT Monitor bezel -->
+                <div class="crt-monitor">
+                  <div class="crt-scanlines"></div>
+                  <div class="crt-screen">
+                    <!-- Retro HUD -->
+                    <div class="crt-hud">
+                      <span class="pixel-font">HI-SCORE: 9999</span>
+                      <span class="pixel-font green-glow">SCORE: 0048</span>
+                    </div>
+                    
+                    <!-- Dragon Sprite Mockup -->
+                    <div class="mockup-dragon">
+                      <svg viewBox="0 0 16 16" width="48" height="48">
+                        <!-- Pixelated Retro Dragon Path -->
+                        <path d="M5,2 H11 V3 H13 V5 H15 V8 H13 V10 H11 V11 H8 V12 H5 V11 H3 V9 H1 V6 H3 V4 H5 V2 Z" fill="#4CAF50"/>
+                        <rect x="11" y="4" width="2" height="2" fill="#FFFFFF"/>
+                        <rect x="12" y="4" width="1" height="1" fill="#000000"/>
+                        <path d="M1,8 H3 V10 H1 V8 Z M2,10 H4 V12 H2 V10 Z M6,12 H10 V14 H6 V12 Z" fill="#FF5722"/>
+                      </svg>
+                    </div>
+                    
+                    <!-- Pillars Obstacles -->
+                    <div class="mockup-pillar top" style="left: 260px; height: 120px;"></div>
+                    <div class="mockup-pillar bottom" style="left: 260px; height: 160px;"></div>
+                  </div>
+                </div>
+                
+                <!-- Highly Addictive Sticky Note -->
+                <div class="addictive-sticky">
+                  <div class="sticky-pin"></div>
+                  <div class="sticky-text handwritten">Warning:<br>Highly<br>addictive! 😆</div>
+                </div>
+              </div>
+              
+              <!-- Large Play Button -->
+              <button class="btn btn-arcade-play play-btn-arcade" id="launch-arcade-btn">
+                PLAY GAME NOW [ENTER]
+              </button>
+            </div>
+            
+            <!-- Right Column: Specs & Scorecards -->
+            <div class="spec-right">
+              <h2 class="spec-sheet-section-title pixel-label">CABINET SPECS</h2>
+              
+              <div class="score-card-grid">
+                <div class="score-card-box">
+                  <span class="card-key">SYS TYPE</span>
+                  <span class="card-val green-glow">8-BIT MOS</span>
+                </div>
+                <div class="score-card-box">
+                  <span class="card-key">Difficulty</span>
+                  <span class="card-val pink-glow">NIGHTMARE</span>
+                </div>
+                <div class="score-card-box">
+                  <span class="card-key">TOP SCORE</span>
+                  <span class="card-val yellow-glow">9,999 PTS</span>
+                </div>
+                <div class="score-card-box">
+                  <span class="card-key">CONTROLS</span>
+                  <span class="card-val white-glow">SPACE / TAP</span>
+                </div>
+              </div>
+              
+              <div class="arcade-specs-list-wrap">
+                <ul class="arcade-specs-list">
+                  <li><strong>CABINET DESIGN:</strong> Neubrutalist Pine Plywood, Flat Black Trim</li>
+                  <li><strong>MONITOR:</strong> 19" Wells-Gardner CRT Display, 15KHz</li>
+                  <li><strong>CHASSIS COIL:</strong> High-Voltage Flyback Transformer</li>
+                  <li><strong>AUDIO SYNTH:</strong> Ricoh 2A03 5-Channel Retro Sound Chip</li>
+                  <li><strong>FILE CAPACITY:</strong> 32KB ROM Game cartridge</li>
+                  <li><strong>LEADERBOARD:</strong> EEPROM Non-Volatile Memory Saved Highscore</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+ 
+      <!-- Case Study Content Details -->
+      <div class="case-study-layout">
+        <section class="case-study-section">
+          <h2 class="case-study-section-title">The Game Concept</h2>
+          <p class="case-study-text">
+            Flappy Dragon is a modern neubrutalist homage to classic 8-bit arcade gameplay. The goal was to construct a highly responsive, physically engaging experience that integrates seamlessly with the portfolio's tactile design patterns.
+          </p>
+          <p class="case-study-text">
+            Instead of standard design portfolios that just link to static screenshots, this project provides a fully operational, live playable game directly inside the workspace canvas, allowing visitors to test Parth's creative engineering skills firsthand.
+          </p>
+        </section>
+      </div>
+ 
+      <!-- Gameplay Manual & Screenshots Section -->
+      <section class="gameplay-screens-section" style="margin-top: 20px; margin-bottom: 80px;">
+        <h2 class="section-title-handwritten" style="font-family: var(--font-sketch); font-size: 2.3rem; text-align: center; margin-bottom: 35px; transform: rotate(-1deg); color: #1A1A1A;">DIAG_03: CABINET FIELD NOTES</h2>
+        
+        <div class="manual-clipboard">
+          <div class="clipboard-header">
+            <div class="clipboard-metal-clip"></div>
+          </div>
+          
+          <div class="manual-content">
+            <div class="manual-intro">
+              <span class="manual-subtitle pixel-font" style="font-size: 0.75rem; color: var(--color-pink); display: block; margin-bottom: 8px;">[ MANUAL DOCUMENT 402-A ]</span>
+              <p class="manual-text" style="font-size: 0.95rem; line-height: 1.5; color: #333333; margin: 0 0 30px 0;">
+                These screen captures demonstrate active subsystems, player selection sprites, and advanced hazard tracking running on the MOS 8-bit engine.
+              </p>
+            </div>
+            
+            <div class="manual-screens-grid">
+              <!-- Capture 1: Dragon Selection -->
+              <div class="manual-screen-card card-tilt-1">
+                <div class="tape-strip top-left"></div>
+                <div class="mini-crt">
+                  <div class="mini-crt-screen selection-screen">
+                    <div class="crt-scanlines"></div>
+                    <div class="mini-crt-title">SPRITE SELECT</div>
+                    
+                    <div class="sprite-select-grid">
+                      <div class="sprite-option active">
+                        <svg viewBox="0 0 16 16" class="mini-sprite">
+                          <path d="M5,2 H11 V3 H13 V5 H15 V8 H13 V10 H11 V11 H8 V12 H5 V11 H3 V9 H1 V6 H3 V4 H5 V2 Z" fill="#4CAF50"/>
+                          <rect x="11" y="4" width="2" height="2" fill="#FFFFFF"/>
+                          <rect x="12" y="4" width="1" height="1" fill="#000000"/>
+                        </svg>
+                        <span class="sprite-lbl">[GRN] CLASSIC</span>
+                      </div>
+                      <div class="sprite-option">
+                        <svg viewBox="0 0 16 16" class="mini-sprite">
+                          <path d="M5,2 H11 V3 H13 V5 H15 V8 H13 V10 H11 V11 H8 V12 H5 V11 H3 V9 H1 V6 H3 V4 H5 V2 Z" fill="#FF5722"/>
+                          <rect x="11" y="4" width="2" height="2" fill="#FFFFFF"/>
+                          <rect x="12" y="4" width="1" height="1" fill="#000000"/>
+                        </svg>
+                        <span class="sprite-lbl">[RED] PYRO</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="manual-caption">Fig 3a: Dragon class selection options.</div>
+              </div>
+              
+              <!-- Capture 2: Nightmare Stage -->
+              <div class="manual-screen-card card-tilt-2">
+                <div class="tape-strip top-right"></div>
+                <div class="mini-crt">
+                  <div class="mini-crt-screen hazard-screen">
+                    <div class="crt-scanlines"></div>
+                    <div class="mini-crt-title">STAGE 02: LAVA</div>
+                    <div class="hazard-overlay">! DANGER !</div>
+                    
+                    <div class="mini-mockup-gameplay">
+                      <div class="mini-mockup-dragon">
+                        <svg viewBox="0 0 16 16" class="mini-sprite">
+                          <path d="M5,2 H11 V3 H13 V5 H15 V8 H13 V10 H11 V11 H8 V12 H5 V11 H3 V9 H1 V6 H3 V4 H5 V2 Z" fill="#9C27B0"/>
+                          <rect x="11" y="4" width="2" height="2" fill="#FFFFFF"/>
+                          <rect x="12" y="4" width="1" height="1" fill="#000000"/>
+                        </svg>
+                      </div>
+                      <div class="mini-obstacle top" style="height: 45%; left: 65%;"></div>
+                      <div class="mini-obstacle bottom" style="height: 35%; left: 65%;"></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="manual-caption">Fig 3b: Lava Cave biome & hazard collision boundaries.</div>
+              </div>
+              
+              <!-- Capture 3: Highscores Leaderboard -->
+              <div class="manual-screen-card card-tilt-3">
+                <div class="tape-strip top-left-alt"></div>
+                <div class="mini-crt">
+                  <div class="mini-crt-screen scores-screen">
+                    <div class="crt-scanlines"></div>
+                    <div class="mini-crt-title">LEADERBOARD</div>
+                    
+                    <div class="mini-leaderboard">
+                      <div class="leaderboard-row"><span>01. PRT</span><span class="yellow-glow">9,999</span></div>
+                      <div class="leaderboard-row"><span>02. DRG</span><span class="white-glow">8,550</span></div>
+                      <div class="leaderboard-row"><span>03. GEM</span><span class="white-glow">7,200</span></div>
+                      <div class="leaderboard-row"><span>04. ANT</span><span class="green-glow">6,660</span></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="manual-caption">Fig 3c: Highscore logging saved to non-volatile memory.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+ 
+      <!-- Footer Case Study Navigation -->
+      <footer class="case-study-footer-nav">
+        <a href="../index.html#work" class="cs-nav-btn">← BACK TO HOME</a>
+        <a href="poster-lab.html" class="cs-nav-btn">NEXT PROJECT: POSTER LAB →</a>
+      </footer>
+ 
+      <!-- CONTACT SECTION -->
+      <section id="contact" class="contact-section matchbox-pad">
+        <div class="matchbox-container">
+          <div class="contact-hero-wrap">
+            <div class="contact-subtitle">IT'S A</div>
+            <h2 class="contact-title">
+              MATCH<span class="matchstick-dot-container">.<svg class="dot-matchstick-svg" viewBox="0 0 60 190" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="28" y="15" width="10" height="130" fill="rgba(0,0,0,0.08)"/>
+                  <rect x="25" y="10" width="10" height="130" fill="#F3DCA3" stroke="#1A1A1A" stroke-width="3.5"/>
+                  <line x1="28" y1="20" x2="28" y2="135" stroke="#CBB170" stroke-width="1.5"/>
+                  <line x1="32" y1="15" x2="32" y2="125" stroke="#CBB170" stroke-width="1.5"/>
+                  <path d="M 18 135 C 14 135, 12 142, 12 152 C 12 165, 20 172, 30 172 C 40 172, 48 165, 48 152 C 48 142, 46 135, 42 135 C 37 135, 36 142, 30 142 C 24 142, 23 135, 18 135 Z" fill="var(--color-pink)" stroke="#1A1A1A" stroke-width="3.5" stroke-linejoin="round"/>
+                  <path d="M 20 145 C 17 145, 17 150, 17 155" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" fill="none"/>
+                </svg></span>
+            </h2>
+          </div>
+          <div class="contact-tagline handwritten">
+            You made it this far.<br>
+            We should probably <span class="talk-wrap">talk<svg class="talk-underline" viewBox="0 0 60 10" fill="none"><path d="M3 3 C 20 6, 40 2, 57 4 M 6 7 C 22 9, 38 6, 54 7" stroke="var(--color-pink)" stroke-width="2.5" stroke-linecap="round" fill="none"/></svg></span>.
+          </div>
+          <div class="match-cta-composite">
+            <div class="cta-button-container">
+              <a href="mailto:shringi.parth11@gmail.com" class="btn btn-match-email btn-huge">
+                SEND EMAIL →
+              </a>
+            </div>
+          </div>
+          <div class="vintage-labels-row">
+            <a href="https://www.instagram.com/parthshringii?igsh=bXJqcDhoMWVpcHg%3D&utm_source=qr" target="_blank" data-url="https://www.instagram.com/parthshringii?igsh=bXJqcDhoMWVpcHg%3D&utm_source=qr" class="matchbox-side-label label-instagram tilt-left">
+              <svg class="label-bg" viewBox="0 0 180 54" preserveAspectRatio="none">
+                <path d="M 0,0 L 180,0 L 180,19 A 8,8 0 0,0 180,35 L 180,54 L 0,54 L 0,35 A 8,8 0 0,0 0,19 Z" fill="var(--color-pink)" stroke="#1A1A1A" stroke-width="3"/>
+              </svg>
+              <div class="label-content">
+                <span class="label-icon">✦</span>
+                <span>INSTAGRAM</span>
+                <span class="label-icon">✦</span>
+              </div>
+            </a>
+            <a href="https://www.behance.net/parthshringi/projects" target="_blank" data-url="https://www.behance.net/parthshringi/projects" class="matchbox-side-label label-behance tilt-right">
+              <svg class="label-bg" viewBox="0 0 180 54" preserveAspectRatio="none">
+                <path d="M 0,0 L 180,0 L 180,19 A 8,8 0 0,0 180,35 L 180,54 L 0,54 L 0,35 A 8,8 0 0,0 0,19 Z" fill="var(--color-blue)" stroke="#1A1A1A" stroke-width="3"/>
+              </svg>
+              <div class="label-content">
+                <span class="label-icon">✦</span>
+                <span>BEHANCE</span>
+                <span class="label-icon">✦</span>
+              </div>
+            </a>
+            <a href="https://www.linkedin.com/in/parth-shringi-5a56012a0?utm_source=share_via&utm_content=profile&utm_medium=member_ios" target="_blank" data-url="https://www.linkedin.com/in/parth-shringi-5a56012a0?utm_source=share_via&utm_content=profile&utm_medium=member_ios" class="matchbox-side-label label-linkedin tilt-left-small">
+              <svg class="label-bg" viewBox="0 0 180 54" preserveAspectRatio="none">
+                <path d="M 0,0 L 180,0 L 180,19 A 8,8 0 0,0 180,35 L 180,54 L 0,54 L 0,35 A 8,8 0 0,0 0,19 Z" fill="var(--color-yellow)" stroke="#1A1A1A" stroke-width="3"/>
+              </svg>
+              <div class="label-content">
+                <span class="label-icon">✦</span>
+                <span>LINKEDIN</span>
+                <span class="label-icon">✦</span>
+              </div>
+            </a>
+            <a href="mailto:shringi.parth11@gmail.com" data-url="mailto:shringi.parth11@gmail.com" class="matchbox-side-label label-email tilt-right-small">
+              <svg class="label-bg" viewBox="0 0 180 54" preserveAspectRatio="none">
+                <path d="M 0,0 L 180,0 L 180,19 A 8,8 0 0,0 180,35 L 180,54 L 0,54 L 0,35 A 8,8 0 0,0 0,19 Z" fill="#F7F5F0" stroke="#1A1A1A" stroke-width="3"/>
+              </svg>
+              <div class="label-content">
+                <span class="label-icon">✦</span>
+                <span>EMAIL</span>
+                <span class="label-icon">✦</span>
+              </div>
+            </a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+  </div>
+ 
+  <!-- Fullscreen Arcade Cabinet Lightbox Game -->
+  <div id="arcade-lightbox" class="arcade-lightbox">
+    <div class="arcade-cabinet-frame">
+      <div class="cabinet-marquee">FLAPPY DRAGON</div>
+      
+      <div class="cabinet-screen-area">
+        <div class="crt-scanlines"></div>
+        <canvas id="flappy-game-canvas" width="400" height="500"></canvas>
+        
+        <!-- Game Start Overlay -->
+        <div id="game-start-overlay" class="flappy-game-overlay">
+          <div class="pixel-text pulsing-text">PRESS SPACE</div>
+          <div class="sub-pixel-text">OR TAP TO FLY</div>
+        </div>
+        
+        <!-- Game Over Overlay -->
+        <div id="game-over-overlay" class="flappy-game-overlay hidden">
+          <div class="pixel-text danger-text">GAME OVER</div>
+          <div class="score-display">SCORE: <span id="final-score">0</span></div>
+          <div class="sub-pixel-text pulsing-text">PRESS SPACE TO RESTART</div>
+        </div>
+      </div>
+      
+      <!-- Control Panel -->
+      <div class="cabinet-controls">
+        <div class="joystick-assembly">
+          <div class="joystick-base">
+            <div class="joystick-stick"></div>
+          </div>
+        </div>
+        <div class="action-buttons">
+          <button class="action-btn red" id="arcade-fly-btn"></button>
+          <span class="btn-label pixel-font">FLAP</span>
+        </div>
+      </div>
+      
+      <button class="folder-close-btn" id="arcade-close-btn" style="top: -20px; right: -20px;">CLOSE [X]</button>
+    </div>
+  </div>
+ 
+  <!-- GSAP Animations CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  
+  <!-- Interactive Script -->
+  <script src="../script_v4_7_1.js"></script>
+</body>
+</html>
