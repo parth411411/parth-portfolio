@@ -47,18 +47,6 @@
       gap: 28px !important;
       margin-bottom: 50px !important;
     }
-    @media (max-width: 900px) {
-      .pf-grid {
-        grid-template-columns: repeat(2, 1fr) !important;
-        gap: 22px !important;
-      }
-    }
-    @media (max-width: 550px) {
-      .pf-grid {
-        grid-template-columns: 1fr !important;
-        gap: 18px !important;
-      }
-    }
 
     /* ── Card — matches folder/desk card style ──────── */
     .pf-card {
@@ -190,10 +178,7 @@
     }
 
     @media (max-width: 600px) {
-      .pf-card.poster { width: 230px; }
-      .pf-card.social { width: 220px; }
-      .pf-arrow.prev { left: -10px; }
-      .pf-arrow.next { right: -10px; }
+      .pf-card-foot { padding: 10px 12px; }
     }
   </style>
 
@@ -379,6 +364,7 @@
           <a href="../index.html#work" class="cs-nav-btn">← BACK TO HOME</a>
           <a href="piggypath.html"     class="cs-nav-btn">NEXT PROJECT: PIGGYPATH →</a>
         </footer>
+      </div> <!-- Close case-study-workspace -->
 
         <!-- ── Contact ────────────────────────────────── -->
         <section id="contact" class="contact-section matchbox-pad">
@@ -425,8 +411,6 @@
             </div>
           </div>
         </section>
-
-      </div>
     </main>
   </div>
 

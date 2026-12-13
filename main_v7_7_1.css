@@ -111,6 +111,7 @@ html {
   height: 100%;
   margin: 0;
   padding: 0;
+  overflow-x: clip;
 }
 
 body {
@@ -122,7 +123,7 @@ body {
     linear-gradient(90deg, var(--grid-color) 1px, transparent 1px);
   background-size: var(--grid-size) var(--grid-size);
   background-attachment: fixed;
-  overflow-x: hidden;
+  overflow-x: clip;
   transition: background-size 0.2s ease-out, background-color 0.4s ease-out;
   cursor: none; /* Hide default cursor on desktop */
   margin: 0;
@@ -158,8 +159,9 @@ img {
   pointer-events: none;
   z-index: 9999;
   display: block;
+  opacity: 0;
   will-change: transform;
-  transform: translate3d(0, 0, 0);
+  transform: translate3d(-100px, -100px, 0);
 }
 
 .cursor-visual {
@@ -177,17 +179,17 @@ img {
 }
 
 /* Support standard cursor on mobile/touch screen */
-@media (hover: none) and (pointer: coarse) {
+@media (hover: none), (pointer: coarse), (max-width: 1023px) {
   body {
-    cursor: auto;
+    cursor: auto !important;
   }
   #custom-cursor {
-    display: none;
+    display: none !important;
   }
 }
 
 /* Force hide default browser cursors everywhere on desktop except for text inputs */
-@media (hover: hover) and (pointer: fine) {
+@media (hover: hover) and (pointer: fine) and (min-width: 1024px) {
   *, *::before, *::after {
     cursor: none !important;
   }
@@ -235,9 +237,10 @@ p {
   width: 100%;
   max-width: 1440px;
   margin: 0 auto;
-  padding: 80px 4% 0px 4% !important; /* Shift content up to reduce space under the sticky ruler nav, and set bottom padding to 0 to align footer card with bottom edge */
+  padding: calc(var(--nav-height, 70px) + 10px) 4% 0px 4% !important; /* Matches 80px on desktop and tracks scaled ruler nav height */
   transform: rotate(var(--desk-tilt));
   transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+  overflow-x: clip;
 }
 
 /* --- 3. STICKY RULER NAVIGATION --- */
@@ -334,7 +337,7 @@ p {
 
 .nav-links {
   display: flex;
-  gap: 26px; /* Spacing reduced by 13% for cohesive grouping */
+  gap: clamp(12px, 1.8vw, 26px);
   justify-self: center; /* Centered mathematically */
   align-items: center;
 }
@@ -349,6 +352,7 @@ p {
   border: 2px solid transparent;
   transition: all 0.15s ease;
   position: relative;
+  white-space: nowrap;
 }
 
 .nav-item::after {
@@ -390,6 +394,7 @@ p {
   top: -1.5px; /* Raised to align perfectly on line with links */
   transition: opacity 0.15s ease;
   opacity: 0.8;
+  white-space: nowrap;
 }
 
 .nav-status:hover {
@@ -926,8 +931,9 @@ p {
   border-top: 8px solid var(--color-border);
 }
 
-/* Show tooltip on hover */
-.sticker-star:hover .sticker-tooltip {
+/* Show tooltip on hover or touch tap */
+.sticker-star:hover .sticker-tooltip,
+.sticker-star.is-tapped .sticker-tooltip {
   opacity: 1;
   visibility: visible;
   transform: translateX(-50%) rotate(-4deg) scale(1);
@@ -1086,15 +1092,6 @@ p {
   color: var(--color-txt);
   opacity: 0.85;
   margin-top: -6px; /* overlap slightly under the font descendors */
-}
-
-@media (max-width: 600px) {
-  .about-tagline-wrap {
-    position: static;
-    display: flex;
-    margin: 0 auto 15px auto;
-    transform: rotate(-4deg); /* Tilted on mobile */
-  }
 }
 
 /* Figma-style "what's up" box */
@@ -1293,17 +1290,6 @@ p {
   padding: 0;
 }
 
-@media (max-width: 600px) {
-  .work-header-content {
-    margin-bottom: 25px;
-  }
-  .work-tagline-wrap {
-    position: static;
-    margin: 0 auto 15px auto;
-    transform: rotate(-4deg); /* Tilted on mobile */
-  }
-}
-
 /* Folder Layout & Scroll Stacking System */
 .work-container {
   display: flex;
@@ -1402,7 +1388,7 @@ p {
 .project-folder {
   position: sticky;
   top: 110px; /* Aligns comfortably below navbar */
-  height: 740px; /* Taller editorial height */
+  height: min(740px, calc(100vh - 150px)); /* Exact 740px on 1440x900, fits 1280x800 laptops cleanly */
   margin-bottom: 280px; /* Stack overlap height padding */
   display: flex;
   flex-direction: column;
@@ -1584,7 +1570,7 @@ p {
   position: relative;
   width: 100%;
   max-width: 540px; /* Sized up image box */
-  height: 520px;    /* Styled to be large and prominent */
+  height: min(520px, calc(100vh - 350px)); /* Exact 520px on 1440x900, scales smoothly on 1280x800 */
   border: 3px solid var(--color-border);
   border-radius: 12px;
   overflow: visible; /* Show corner handle points */
@@ -1746,8 +1732,8 @@ p {
 
 .quests-board {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 60px; /* Wider spacing pushes cards out towards the edges */
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(24px, 3vw, 48px);
   width: 100%;
   margin-top: 20px;
 }
@@ -2003,6 +1989,7 @@ p {
   height: 100%;
   display: block;
   z-index: 1;
+  touch-action: none;
 }
 
 /* Game Over / Start Overlay */
@@ -2354,159 +2341,131 @@ main.workspace {
 }
 
 
-/* --- 13. RESPONSIVE DESIGN (MEDIA QUERIES) --- */
-@media (max-width: 1024px) {
-  .about-grid {
-    grid-template-columns: 1fr;
-    grid-gap: 40px;
-  }
-  .about-right {
-    max-width: 500px;
-    margin: 0 auto;
-  }
-  .folder-content {
-    grid-template-columns: 1fr;
-    grid-gap: 30px;
-  }
-  .project-folder {
-    position: relative;
-    height: auto;
-    margin-bottom: 60px;
-  }
-  .project-folder:last-of-type {
-    margin-bottom: 0px !important; /* Overrides the desktop !important rule */
-  }
-  .work-more-btn-wrap {
-    margin-top: -60px; /* Adjusted to keep spacing balanced on smaller screens */
-  }
-  .folder-body {
-    padding: 24px;
-  }
-  .project-visual {
-    max-width: 380px;
-    margin: 0 auto;
-  }
-  .contact-section {
-    padding: 60px 20px;
-    margin-top: 50px;
-  }
+/* --- 13. PROPORTIONAL SCALING SYSTEM --- */
+.scale-stage {
+  position: relative;
+  width: 100%;
+  margin: 0 auto;
+  overflow: visible;
 }
 
+.scale-stage.is-scaled-stage {
+  flex: 0 0 auto;
+}
 
-@media (min-width: 769px) and (max-width: 1150px) {
-  .draggable-item.sticky-note.note-yellow {
-    left: -40px !important;
-    top: -15px !important;
-    transform: scale(0.85) rotate(-2deg) !important;
-  }
-  .draggable-item.polaroid-frame {
-    left: -50px !important;
-    top: 360px !important;
-    transform: scale(0.85) rotate(4deg) !important;
-  }
+.scale-inner {
+  width: 100%;
+  overflow: visible;
+}
+
+.scale-stage.is-scaled-stage > .scale-inner {
+  transform-origin: top left;
+  will-change: transform;
+}
+
+/* Keep 1440px desktop pink note inside viewport bounds without changing composition */
+@media (max-width: 1480px) {
   .draggable-item.sticky-note.note-pink {
-    left: calc(100% - 240px) !important;
-    top: 360px !important;
-    transform: scale(0.85) rotate(6deg) !important;
-  }
-  .draggable-item.sticker-star {
-    left: calc(100% - 110px) !important;
-    top: 190px !important;
-    transform: scale(0.85) rotate(10deg) !important;
-  }
-  .hero-mascot-container {
-    left: calc(100% - 110px) !important;
-    top: -45px !important;
-    transform: scale(0.85) !important;
+    left: calc(100% - 220px) !important;
   }
 }
 
-@media (max-width: 768px) {
-  .workspace {
-    padding-top: 85px;
-  }
-  .ruler-nav {
-    height: 60px;
-  }
-  .ruler-container {
-    padding: 10px 4% 0 4%;
-  }
-  .nav-links {
-    display: none; /* Collapsed links for custom layout */
-  }
-  .nav-status {
-    font-size: 0.6rem;
-  }
-  .hero-title-wrapper {
-    flex-direction: column;
-    gap: 15px;
-    align-items: center;
-    padding: 10px 0;
-    width: 100%;
-  }
-  .hero-title-frame {
-    padding: 30px 15px;
-    width: 95%;
-    max-width: none;
-  }
-  .hero-mascot-container {
-    position: static;
-    transform: none;
-    left: auto;
-    top: auto;
-    width: 130px;
-    height: 130px;
-    margin-top: -10px; /* Slight vertical overlap to merge with logo on mobile */
-  }
-  .hero-title-logo-wrap {
-    max-width: 420px;
-    width: 92%; /* Scaled up to occupy almost the full width of the box on mobile */
-    margin: 0 auto;
-    transform: none; /* Centered layout on mobile, override desktop shift */
-  }
-  .desktop-items {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 25px;
-    margin: 30px auto 0 auto;
-    width: 100%;
-    position: static;
-  }
-  .desktop-items .draggable-item {
-    position: relative !important;
-    top: auto !important;
-    left: auto !important;
-    transform: rotate(1deg) !important;
-    width: 90% !important;
-    max-width: 320px !important;
-    box-shadow: var(--shadow-lvl2) !important;
-  }
-  .desktop-items .sticky-note.note-yellow {
-    transform: rotate(-1.5deg) !important;
-  }
-  .desktop-items .sticky-note.note-pink {
-    transform: rotate(2deg) !important;
-    width: 90% !important;
-    max-width: 320px !important;
-  }
-  .desktop-items .polaroid-frame {
-    transform: rotate(-2deg) !important;
-  }
-  .desktop-items .sticker-star {
-    transform: scale(0.9) rotate(5deg) !important;
-  }
-  .form-row {
-    flex-direction: column;
-    gap: 15px;
-  }
-  .col-6 {
-    width: 100%;
-  }
-  .desk-footer {
-    flex-direction: column;
-    gap: 20px;
-    text-align: center;
+/* Ruler Navigation proportional single-row scaling */
+.ruler-nav.is-scaled-nav .ruler-container {
+  align-items: center;
+}
+
+.ruler-nav.is-scaled-nav .scale-stage.is-scaled-stage {
+  margin: 0;
+}
+
+.ruler-nav.is-scaled-nav .nav-item {
+  padding: 14px 10px;
+}
+
+/* Hero proportional scaling: lock internal logo max-height so vh never double-scales */
+.hero-section.has-scaled-hero {
+  min-height: 0;
+  padding: clamp(14px, 3vw, 40px) 0 clamp(28px, 5vw, 60px) 0;
+}
+
+.hero-container.is-scaled .hero-title-frame {
+  width: 1120px;
+  max-width: none;
+  padding: 40px 140px;
+}
+
+.hero-container.is-scaled .hero-logo-img {
+  max-height: 765px;
+}
+
+.hero-container.is-scaled .draggable-item.sticky-note.note-pink {
+  left: calc(100% - 220px) !important;
+}
+
+.draggable-item {
+  touch-action: none;
+}
+
+/* About proportional scaling */
+.about-section.has-scaled-about {
+  padding-top: clamp(28px, 5vw, 70px);
+  padding-bottom: clamp(28px, 5vw, 70px);
+}
+
+.about-container.is-scaled {
+  min-height: 0;
+}
+
+/* Work folders: sticky stacking on >=1025px, proportionally scaled 2-col desktop folders on <=1024px */
+.work-container .scale-stage.is-scaled-stage {
+  margin-bottom: clamp(18px, 4vw, 42px);
+}
+
+.work-container .scale-stage.is-scaled-stage:last-of-type {
+  margin-bottom: 0;
+}
+
+.project-folder.is-scaled {
+  position: relative;
+  top: 0;
+  height: 640px;
+  margin-bottom: 0 !important;
+}
+
+.project-folder.is-scaled .visual-container {
+  height: 460px;
+}
+
+.work-more-btn-wrap.is-scaled {
+  margin-top: 28px !important;
+}
+
+/* Quests / Game / Contact section proportional vertical padding when scaled */
+.quests-section.has-scaled-quests,
+.game-section.has-scaled-game {
+  padding-top: clamp(28px, 5vw, 80px);
+  padding-bottom: clamp(32px, 6vw, 80px);
+}
+
+.contact-section.matchbox-pad.has-scaled-contact {
+  padding: clamp(24px, 4vw, 45px) 4% clamp(20px, 3.5vw, 35px);
+}
+
+/* North Light 2-col hero & Footer nav proportional scaling */
+.case-study-hero.is-scaled {
+  margin-bottom: 0;
+}
+
+.case-study-footer-nav.is-scaled {
+  margin-top: 40px;
+  margin-bottom: 30px;
+}
+
+@media (max-width: 1024px) {
+  .work-section {
+    padding-top: clamp(28px, 5vw, 70px);
+    padding-bottom: clamp(28px, 5vw, 70px);
   }
 }
 
@@ -2758,16 +2717,6 @@ main.workspace {
 .cs-nav-btn:active {
   transform: translate(1px, 1px);
   box-shadow: 2px 2px 0px var(--color-border);
-}
-
-@media (max-width: 1024px) {
-  .case-study-hero {
-    grid-template-columns: 1fr;
-    grid-gap: 50px;
-  }
-  .case-study-workspace {
-    padding-top: 40px; /* Reduced responsive top padding to match desktop spacing */
-  }
 }
 
 /* Contact Banner Card on Case Studies */
@@ -3131,7 +3080,7 @@ main.workspace {
 
 /* --- 5a. ARCHIVE FOLDER GALLERY --- */
 .archive-gallery-section {
-  padding-top: 140px;
+  padding-top: clamp(36px, 5vw, 80px);
   padding-bottom: 60px;
   max-width: 1200px;
   margin: 0 auto;
@@ -3145,16 +3094,6 @@ main.workspace {
   position: relative;
   z-index: 10;
   margin-top: 40px;
-}
-
-@media (max-width: 900px) {
-  .archive-gallery-section {
-    padding-top: 180px; /* More space for stacked mobile nav */
-  }
-  .archive-gallery-grid {
-    grid-template-columns: 1fr;
-    gap: 60px;
-  }
 }
 
 .archive-card {
@@ -3497,28 +3436,6 @@ main.workspace {
   gap: 4px;
 }
 
-@media (max-width: 800px) {
-  .archive-item {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 15px;
-    padding: 20px;
-  }
-  .archive-item-meta {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 10px;
-    width: 100%;
-  }
-  .archive-item-title-wrap {
-    min-width: auto;
-  }
-  .archive-item-year {
-    margin-left: 0;
-    padding-right: 0;
-  }
-}
-
 /* --- SVG Mockup Illustrations for Experiments --- */
 .svg-mockup {
   width: 100%;
@@ -3685,39 +3602,9 @@ main.workspace {
   color: #FFF;
 }
 
-@media (max-width: 800px) {
-  .archive-rating-wrap {
-    margin-left: 0;
-    margin-top: 6px;
-    padding-right: 0;
-  }
-  .rating-dropdown {
-    right: auto;
-    left: 0;
-    transform-origin: top left;
-  }
-}
-
-@media (max-width: 500px) {
-  .rating-dropdown {
-    width: 290px;
-  }
-  .rating-opt-btn {
-    font-size: 0.8rem;
-    padding: 8px 0;
-  }
-  .social-ticket {
-    width: 140px;
-    height: 48px;
-    box-shadow: 3px 3px 0px #1A1A1A;
-  }
-  .ticket-content {
-    font-size: 0.75rem;
-    gap: 5px;
-  }
-  .ticket-icon {
-    width: 14px;
-    height: 14px;
+@media (hover: none) and (pointer: coarse) {
+  .rating-tooltip {
+    display: none !important;
   }
 }
 
@@ -5010,34 +4897,6 @@ body.page-transitioning #app-container {
   background: transparent !important;
 }
 
-@media (max-width: 992px) {
-  .illustrations-visual-wrapper .desk-board {
-    grid-template-columns: repeat(2, 1fr) !important;
-    gap: 40px 25px !important;
-    padding: 40px 25px !important;
-  }
-}
-
-@media (max-width: 768px) {
-  .illustrations-visual-wrapper {
-    height: auto !important;
-    border: none !important;
-    box-shadow: none !important;
-    overflow: visible !important;
-    background-image: none !important;
-  }
-  
-  .illustrations-visual-wrapper .visual-handle {
-    display: none !important;
-  }
-
-  .illustrations-visual-wrapper .desk-board {
-    grid-template-columns: 1fr !important;
-    gap: 35px !important;
-    padding: 20px 10px !important;
-  }
-}
-
 /* ==========================================================================
    FLAPPY DRAGON ARCADE SPEC SHEET & LIGHTBOX GAME
    ========================================================================== */
@@ -5085,6 +4944,9 @@ body.page-transitioning #app-container {
   border-radius: 4px 4px 0 0;
   box-shadow: 3px 3px 0px rgba(0,0,0,0.15);
   position: relative;
+  left: auto;
+  top: auto;
+  transform: none;
 }
 
 .sheet-binder-clips .binder-clip::before {
@@ -5214,8 +5076,8 @@ body.page-transitioning #app-container {
 /* Mockup Sprites inside Screen */
 .mockup-dragon {
   position: absolute;
-  left: 50px;
-  top: 110px;
+  left: 14%;
+  top: 38%;
   z-index: 3;
   animation: dragon-bob 1.5s ease-in-out infinite alternate;
 }
@@ -5426,41 +5288,141 @@ body.page-transitioning #app-container {
   font-weight: 900;
 }
 
-/* Responsive specs */
-@media (max-width: 992px) {
-  .spec-sheet-grid {
-    flex-direction: column;
-    gap: 40px;
-    align-items: center;
-  }
-  
-  .spec-left, .spec-right {
-    width: 100%;
-  }
-  
-  .crt-monitor {
-    max-width: 550px;
-    margin: 0 auto;
-  }
-  
-  .btn-arcade-play {
-    max-width: 550px;
-    margin: 0 auto;
-  }
+/* Field Notes Clipboard & Mini CRT Captures (3-col composition preserved) */
+.manual-clipboard {
+  background: #FAF5E8;
+  border: 4px solid #1A1A1A;
+  box-shadow: 10px 10px 0px #1A1A1A;
+  padding: 40px 36px;
+  position: relative;
+  max-width: 1100px;
+  margin: 0 auto;
+  box-sizing: border-box;
 }
 
-@media (max-width: 576px) {
-  .arcade-spec-sheet {
-    padding: 40px 20px 20px 20px !important;
-  }
-  
-  .sheet-binder-clips {
-    padding: 0 40px;
-  }
-  
-  .score-card-grid {
-    grid-template-columns: 1fr;
-  }
+.manual-screens-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+}
+
+.manual-screen-card {
+  position: relative;
+  background: #FFFFFF;
+  border: 3px solid #1A1A1A;
+  box-shadow: 6px 6px 0px #1A1A1A;
+  padding: 16px;
+  box-sizing: border-box;
+}
+
+.mini-crt {
+  background: #2E2E2E;
+  border: 3px solid #1A1A1A;
+  border-radius: 10px;
+  padding: 10px;
+}
+
+.mini-crt-screen {
+  position: relative;
+  background: #111e11;
+  border: 2.5px solid #1A1A1A;
+  border-radius: 6px;
+  padding: 14px 12px;
+  min-height: 150px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.mini-crt-title {
+  font-family: var(--font-sans);
+  font-weight: 900;
+  font-size: 0.72rem;
+  color: var(--color-green-glow);
+  letter-spacing: 0.06em;
+  margin-bottom: 10px;
+}
+
+.sprite-select-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.sprite-option {
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.sprite-option.active {
+  border-color: var(--color-green-glow);
+  background: rgba(57, 255, 20, 0.08);
+}
+
+.mini-sprite {
+  width: 32px;
+  height: 32px;
+}
+
+.sprite-lbl {
+  font-size: 0.65rem;
+  font-weight: 800;
+  color: #FFFFFF;
+}
+
+.hazard-overlay {
+  color: var(--color-pink-glow);
+  font-size: 0.72rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+}
+
+.mini-mockup-gameplay {
+  position: relative;
+  height: 76px;
+  margin-top: 8px;
+}
+
+.mini-mockup-dragon {
+  position: absolute;
+  left: 16%;
+  top: 26%;
+}
+
+.mini-obstacle {
+  position: absolute;
+  width: 24px;
+  background: #2E7D32;
+  border: 2px solid #1A1A1A;
+}
+
+.mini-obstacle.top { top: 0; }
+.mini-obstacle.bottom { bottom: 0; }
+
+.mini-leaderboard {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.leaderboard-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: #FFFFFF;
+}
+
+.manual-caption {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #1A1A1A;
+  margin-top: 12px;
 }
 
 /* ==========================================================================
@@ -5472,11 +5434,14 @@ body.page-transitioning #app-container {
   left: 0;
   width: 100vw;
   height: 100vh;
+  height: 100dvh;
   background: rgba(0, 0, 0, 0.9);
   z-index: 2100;
   display: flex;
   justify-content: center;
   align-items: center;
+  padding: 12px;
+  box-sizing: border-box;
   opacity: 0;
   visibility: hidden;
   transition: opacity 0.25s ease, visibility 0.25s ease;
@@ -5493,13 +5458,28 @@ body.page-transitioning #app-container {
   border: 6px solid #1A1A1A;
   box-shadow: 16px 16px 0px #000000;
   width: 480px;
-  max-width: 95%;
+  max-width: 100%;
   border-radius: 8px;
   display: flex;
   flex-direction: column;
   position: relative;
   box-sizing: border-box;
   overflow: visible;
+  transform-origin: center center;
+}
+
+.folder-close-btn {
+  position: absolute;
+  background: var(--color-pink);
+  color: #FFFFFF;
+  border: 3px solid #1A1A1A;
+  box-shadow: 4px 4px 0px #1A1A1A;
+  font-family: var(--font-sans);
+  font-weight: 900;
+  font-size: 0.78rem;
+  padding: 8px 12px;
+  cursor: pointer;
+  z-index: 25;
 }
 
 .cabinet-marquee {
@@ -5534,6 +5514,7 @@ body.page-transitioning #app-container {
   box-shadow: inset 0px 0px 20px rgba(0,0,0,0.8);
   display: block;
   max-width: 100%;
+  touch-action: none;
 }
 
 /* Game Overlays */
@@ -6064,266 +6045,65 @@ body.page-transitioning #app-container {
   }
 }
 
-/* Phone-sized layout refinements. These overrides only apply below 600px. */
-@media (max-width: 600px) {
-  html,
-  body {
-    width: 100%;
-    max-width: 100%;
-    overflow-x: clip;
-  }
-
-  .ruler-nav {
-    height: 88px;
-  }
-
-  .ruler-container {
-    align-items: flex-start;
-    padding: 5px 4% 0;
-  }
-
-  .nav-content {
-    grid-template-columns: 1fr auto;
-    align-items: center;
-  }
-
-  .nav-logo {
-    top: 0;
-  }
-
-  .logo-txt-cursive {
-    font-size: 2rem;
-  }
-
-  .nav-status {
-    top: 0;
-    gap: 5px;
-    font-size: 0.48rem;
-    letter-spacing: 0.02em;
-    white-space: nowrap;
-  }
-
-  .status-dot {
-    width: 7px;
-    height: 7px;
-    flex: 0 0 auto;
-  }
-
-  /* Keep all existing destinations reachable in a compact second nav row. */
-  .nav-links {
-    display: flex;
-    position: absolute;
-    left: 4%;
-    right: 4%;
-    bottom: 14px;
-    justify-content: space-between;
-    gap: 2px;
-  }
-
-  .nav-item {
-    font-size: clamp(0.47rem, 2.1vw, 0.62rem);
-    letter-spacing: 0;
-    padding: 4px 2px;
-    white-space: nowrap;
-  }
-
-  .workspace {
-    padding: 103px 4% 0 !important;
-  }
-
+/* Proportional Long-Form Case Study Typography, Visual Ratios & Spacing */
+@media (max-width: 1024px) {
   .case-study-workspace {
-    padding: 105px 4% 0;
-  }
-
-  .hero-section {
-    min-height: 0;
-    padding: 8px 0 42px;
-  }
-
-  .hero-meta-row {
-    width: 100%;
-    gap: 10px;
-    margin-bottom: 22px;
-  }
-
-  .hero-badge {
-    min-width: 0;
-    padding: 8px 10px;
-  }
-
-  .hero-title-frame {
-    flex-direction: column;
-    width: 100%;
-    max-width: 100%;
-    padding: 32px 10px 20px;
-    margin-bottom: 24px;
-  }
-
-  .hero-title-logo-wrap {
-    width: 100%;
-    min-width: 0;
-  }
-
-  .hero-logo-img {
-    width: 100%;
-    max-height: none;
-  }
-
-  .hero-mascot-container {
-    width: 92px;
-    height: 92px;
-  }
-
-  /* The logo and movable hero cards share this frame in the markup.
-     Stack them on phones so they cannot sit beside or cover the logo. */
-  .desktop-items {
-    flex: 0 0 auto;
-    height: auto;
-    margin: 18px auto 0;
-  }
-
-  .desktop-items .draggable-item {
-    flex: 0 0 auto;
-  }
-
-  .hero-cta-row {
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 18px;
-  }
-
-  .about-section,
-  .work-section,
-  .quests-section,
-  .game-section,
-  .contact-section {
-    padding-top: 44px;
-    padding-bottom: 44px;
-  }
-
-  .about-container {
-    min-height: 0;
-  }
-
-  .about-box {
-    max-width: 100%;
-    padding: 12px 24px;
-  }
-
-  .work-more-btn-wrap {
-    margin-top: 24px;
-  }
-
-  .work-more-btn-wrap .btn {
-    max-width: calc(100% - 14px);
-    padding: 16px 22px;
-    font-size: clamp(1rem, 5vw, 1.5rem);
-  }
-
-  .case-study-hero {
-    grid-template-columns: minmax(0, 1fr);
-    grid-gap: 28px;
-    margin-bottom: 42px;
-  }
-
-  .case-study-meta {
-    min-width: 0;
-  }
-
-  .case-study-title {
-    font-size: clamp(2.2rem, 11vw, 3.5rem);
-    overflow-wrap: anywhere;
-  }
-
-  .case-study-desc {
-    font-size: 1rem;
-    margin-bottom: 22px;
-  }
-
-  .notes-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
-  }
-
-  .meta-note {
-    min-width: 0;
-    padding: 12px;
-  }
-
-  .meta-note-value {
-    font-size: 0.9rem;
-    overflow-wrap: anywhere;
+    padding: clamp(16px, 3vw, 30px) 4% 0;
   }
 
   .case-study-visual,
   .case-study-section {
-    margin-bottom: 42px;
+    margin-bottom: clamp(32px, 5vw, 80px);
   }
 
+  .case-study-image-block {
+    margin: clamp(28px, 4.5vw, 60px) 0;
+  }
+
+  /* Fallback ratio for case studies without explicit theme/inline aspect-ratio (e.g. North Light) */
   .case-study-visual .visual-container,
   .case-study-image-block .visual-container {
     height: auto;
-    min-height: 0;
-    aspect-ratio: 4 / 3;
+    aspect-ratio: 16 / 10;
   }
 
   .case-study-layout {
-    padding: 24px 0;
+    padding: clamp(18px, 3vw, 40px) 0;
+  }
+
+  .case-study-title {
+    font-size: clamp(2.1rem, 8.5vw, 5.2rem);
+  }
+
+  .case-study-desc {
+    font-size: clamp(0.95rem, 2.4vw, 1.25rem) !important;
   }
 
   .case-study-section-title {
-    font-size: clamp(1.7rem, 8vw, 2.4rem);
+    font-size: clamp(1.5rem, 5.5vw, 3rem);
   }
 
-  .case-study-text {
-    font-size: 1rem;
+  .case-study-text,
+  .case-study-list li {
+    font-size: clamp(0.92rem, 2.2vw, 1.2rem);
     line-height: 1.7;
   }
 
-  .case-study-footer-nav {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 12px;
-  }
-
-  .case-study-footer-nav .cs-nav-btn {
-    width: 100%;
-    text-align: center;
-  }
-
-  .archive-gallery-section {
-    padding: 115px 0 40px;
-  }
-
-  .archive-gallery-grid {
-    gap: 44px;
-    margin-top: 28px;
-  }
-
-  .archive-card {
-    min-width: 0;
-  }
-
-  .contact-section.matchbox-pad {
-    padding: 42px 16px;
-  }
-
-  .contact-title {
-    font-size: clamp(2.6rem, 14vw, 4.5rem);
-  }
-
-  .desk-board {
-    min-width: 0;
-  }
-
-  .arcade-spec-sheet {
-    max-width: 100%;
-    padding: 40px 16px 20px !important;
-  }
-
-  .arcade-cabinet-frame {
-    max-width: calc(100vw - 24px);
+  .visual-handle {
+    width: clamp(6px, 1.4vw, 10px);
+    height: clamp(6px, 1.4vw, 10px);
   }
 }
+
+/* Reduced Motion Preferences */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
 
 

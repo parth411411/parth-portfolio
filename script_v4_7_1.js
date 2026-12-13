@@ -385,10 +385,252 @@ document.addEventListener('DOMContentLoaded', () => {
   /* ==========================================================================
      3. COMPONENT LIFECYCLE MANAGEMENT
      ========================================================================== */
+  const prefersReducedMotion = () =>
+    typeof window.matchMedia === 'function' &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const isTouchDevice = () =>
+    typeof window.matchMedia === 'function' &&
+    window.matchMedia('(hover: none) and (pointer: coarse)').matches;
+
+  function getScaleFactor(el) {
+    if (!el) return 1;
+    const inner = el.closest('.scale-inner');
+    if (inner && inner.dataset.scaleFactor) {
+      const f = parseFloat(inner.dataset.scaleFactor);
+      return Number.isFinite(f) && f > 0 ? f : 1;
+    }
+    return 1;
+  }
+
+  function ensureScaleStage(el) {
+    if (!el || !el.parentNode) return null;
+    if (el.parentNode.classList && el.parentNode.classList.contains('scale-inner')) {
+      return {
+        stage: el.parentNode.parentNode,
+        inner: el.parentNode
+      };
+    }
+    const stage = document.createElement('div');
+    stage.className = 'scale-stage';
+    const inner = document.createElement('div');
+    inner.className = 'scale-inner';
+    el.parentNode.insertBefore(stage, el);
+    inner.appendChild(el);
+    stage.appendChild(inner);
+    return { stage, inner };
+  }
+
+  function getInnerWidth(container) {
+    if (!container) return window.innerWidth;
+    const cs = getComputedStyle(container);
+    const padL = parseFloat(cs.paddingLeft) || 0;
+    const padR = parseFloat(cs.paddingRight) || 0;
+    return Math.max(0, container.clientWidth - padL - padR);
+  }
+
+  function setScaledElement(el, refWidth, { hostEl = null, hostClass = '', minWidth = 0, forceUnscaled = false } = {}) {
+    if (!el) return 1;
+    const pair = ensureScaleStage(el);
+    if (!pair) return 1;
+    const { stage, inner } = pair;
+    const measureParent = stage.parentElement;
+    const availW = getInnerWidth(measureParent);
+
+    const shouldScale = !forceUnscaled && availW > 0 && availW < refWidth && (minWidth === 0 || window.innerWidth <= minWidth);
+
+    if (!shouldScale) {
+      stage.classList.remove('is-scaled-stage');
+      stage.style.width = '';
+      stage.style.height = '';
+      inner.style.width = '';
+      inner.style.transform = '';
+      inner.style.transformOrigin = '';
+      inner.dataset.scaleFactor = '1';
+      el.classList.remove('is-scaled');
+      if (hostEl && hostClass) hostEl.classList.remove(hostClass);
+      return 1;
+    }
+
+    const scale = Math.min(1, availW / refWidth);
+    el.classList.add('is-scaled');
+    if (hostEl && hostClass) hostEl.classList.add(hostClass);
+    stage.classList.add('is-scaled-stage');
+    inner.style.width = `${refWidth}px`;
+    inner.style.transformOrigin = 'top left';
+    inner.style.transform = `scale(${scale})`;
+    inner.dataset.scaleFactor = String(scale);
+
+    // Measure unscaled height after width/class changes settle
+    const naturalH = inner.offsetHeight;
+    stage.style.width = `${Math.round(refWidth * scale)}px`;
+    stage.style.height = `${Math.round(naturalH * scale)}px`;
+    return scale;
+  }
+
+  function scaleArcadeLightbox() {
+    const frame = document.querySelector('.arcade-cabinet-frame');
+    if (!frame) return;
+    frame.style.transform = '';
+    const vw = window.innerWidth - 48;
+    const vh = window.innerHeight - 56;
+    const fw = frame.offsetWidth || 480;
+    const fh = frame.offsetHeight || 680;
+    const scale = Math.min(1, vw / fw, vh / fh);
+    if (scale < 0.999) {
+      frame.style.transform = `scale(${scale})`;
+    }
+  }
+
+  let scalingListenerBound = false;
+  function applyProportionalScaling() {
+    // 1. Ruler Navigation (single-row 3-column desktop bar scaled cleanly below 1020px)
+    const rulerNav = document.querySelector('.ruler-nav');
+    const navContent = document.querySelector('.ruler-nav .nav-content');
+    if (rulerNav && navContent) {
+      const navScale = setScaledElement(navContent, 1020, { hostEl: rulerNav, hostClass: 'is-scaled-nav' });
+      if (navScale < 0.999) {
+        rulerNav.style.height = `${Math.max(44, Math.round(70 * navScale))}px`;
+      } else {
+        rulerNav.style.height = '';
+      }
+      document.documentElement.style.setProperty('--nav-height', `${rulerNav.offsetHeight}px`);
+    }
+
+    // 2. Hero composition (1380px reference width)
+    const heroSection = document.getElementById('hero');
+    const heroContainer = document.querySelector('.hero-container');
+    if (heroSection && heroContainer) {
+      setScaledElement(heroContainer, 1380, { hostEl: heroSection, hostClass: 'has-scaled-hero' });
+    }
+
+    // 3. About composition (940px reference width)
+    const aboutSection = document.getElementById('about');
+    const aboutContainer = document.querySelector('.about-container');
+    if (aboutSection && aboutContainer) {
+      setScaledElement(aboutContainer, 940, { hostEl: aboutSection, hostClass: 'has-scaled-about' });
+    }
+
+    // 4. Work header ("explore my work" + "Hardwork.")
+    const workHeader = document.querySelector('.work-header-content');
+    if (workHeader) {
+      setScaledElement(workHeader, 1040);
+    }
+
+    // 5. Project folders: sticky stacking on >=1025px, proportionally scaled 2-col desktop folders on <=1024px
+    const isFolderScaledView = window.innerWidth <= 1024;
+    document.querySelectorAll('.project-folder').forEach(folder => {
+      setScaledElement(folder, 1060, { forceUnscaled: !isFolderScaledView });
+    });
+    const workMoreBtn = document.querySelector('.work-more-btn-wrap');
+    if (workMoreBtn) {
+      setScaledElement(workMoreBtn, 760, { forceUnscaled: !isFolderScaledView });
+    }
+
+    // 6. Current Quests (4-column desktop sticky-note row)
+    const questsSection = document.getElementById('quests');
+    const questsContainer = document.querySelector('.quests-container');
+    if (questsSection && questsContainer) {
+      setScaledElement(questsContainer, 1140, { hostEl: questsSection, hostClass: 'has-scaled-quests' });
+    }
+
+    // 7. Cursor Dodge cabinet
+    const gameSection = document.getElementById('game');
+    const gameBox = document.querySelector('.game-box-wrapper');
+    if (gameSection && gameBox) {
+      setScaledElement(gameBox, 780, { hostEl: gameSection, hostClass: 'has-scaled-game' });
+    }
+
+    // 8. Projects Archive 2-col gallery + single-row list
+    const archiveGallery = document.querySelector('.archive-gallery-section');
+    if (archiveGallery) {
+      setScaledElement(archiveGallery, 1020);
+    }
+    const playgroundArchive = document.querySelector('.playground-archive-section');
+    if (playgroundArchive) {
+      setScaledElement(playgroundArchive, 1020);
+    }
+
+    // 9. Case-study composed sections
+    const nlHero = document.querySelector('.case-study-hero');
+    if (nlHero && nlHero.querySelector('.notes-grid')) {
+      setScaledElement(nlHero, 1040);
+    }
+    const csFooterNav = document.querySelector('.case-study-footer-nav');
+    if (csFooterNav) {
+      setScaledElement(csFooterNav, 760);
+    }
+    const arcadeSpecSheet = document.querySelector('.arcade-spec-sheet');
+    if (arcadeSpecSheet) {
+      setScaledElement(arcadeSpecSheet, 1080);
+    }
+    const manualClipboard = document.querySelector('.manual-clipboard');
+    if (manualClipboard) {
+      setScaledElement(manualClipboard, 1080);
+    }
+    const illWrapper = document.querySelector('.illustrations-visual-wrapper');
+    if (illWrapper) {
+      setScaledElement(illWrapper, 1060);
+    }
+    const posterGrid = document.getElementById('grid-posters');
+    if (posterGrid) {
+      setScaledElement(posterGrid, 1060);
+    }
+
+    // 10. Matchbox Contact section (shared across all pages)
+    const contactSection = document.getElementById('contact');
+    const matchboxContainer = document.querySelector('.matchbox-container');
+    if (contactSection && matchboxContainer) {
+      setScaledElement(matchboxContainer, 740, { hostEl: contactSection, hostClass: 'has-scaled-contact' });
+    }
+
+    // 11. Arcade modal if open
+    const arcadeLightbox = document.getElementById('arcade-lightbox');
+    if (arcadeLightbox && arcadeLightbox.classList.contains('active')) {
+      scaleArcadeLightbox();
+    }
+  }
+
+  function initProportionalScaling() {
+    applyProportionalScaling();
+    if (!scalingListenerBound) {
+      scalingListenerBound = true;
+      let resizeRaf = null;
+      window.addEventListener('resize', () => {
+        if (resizeRaf) cancelAnimationFrame(resizeRaf);
+        resizeRaf = requestAnimationFrame(() => {
+          applyProportionalScaling();
+          if (typeof ScrollTrigger !== 'undefined') {
+            ScrollTrigger.refresh();
+          }
+        });
+      }, { passive: true });
+
+      window.addEventListener('load', () => {
+        applyProportionalScaling();
+        if (typeof ScrollTrigger !== 'undefined') {
+          ScrollTrigger.refresh();
+        }
+      }, { once: true });
+
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(() => {
+          applyProportionalScaling();
+          if (typeof ScrollTrigger !== 'undefined') {
+            ScrollTrigger.refresh();
+          }
+        });
+      }
+    }
+  }
+
   function initPage(path) {
     const isHome = path.endsWith('/') || path.endsWith('index.html') || (!path.includes('projects.html') && !path.includes('case-study/'));
     const isProjects = path.includes('projects.html');
     const isCaseStudy = path.includes('case-study/');
+
+    // Apply proportional scaling before scroll-spy & GSAP calculate coordinates
+    initProportionalScaling();
 
     // Custom hand-drawn cursor pointer move
     initCursor();
@@ -419,6 +661,9 @@ document.addEventListener('DOMContentLoaded', () => {
         initFlappyDragonGame();
       }
     }
+
+    // Re-sync heights once initial components mount
+    applyProportionalScaling();
   }
 
   function cleanupPage() {
@@ -472,11 +717,16 @@ document.addEventListener('DOMContentLoaded', () => {
     const cursor = document.getElementById('custom-cursor');
     if (!cursor) return;
 
+    if (isTouchDevice()) {
+      cursor.style.display = 'none';
+      return;
+    }
+
     if (!customCursorInitialized) {
       customCursorInitialized = true;
 
-      // Prime the GSAP cursor transform properties to prevent initialization lag/failure
-      gsap.set(cursor, { x: 0, y: 0 });
+      // Keep hidden until real mouse movement occurs so it never sits at (0,0)
+      gsap.set(cursor, { x: -100, y: -100, opacity: 0 });
 
       // Snappy QuickTo hooks
       customCursorQuickToX = gsap.quickTo(cursor, "x", { duration: 0.02, ease: "power2.out" });
@@ -484,12 +734,18 @@ document.addEventListener('DOMContentLoaded', () => {
 
       // Track mouse coordinates
       document.addEventListener('pointermove', (e) => {
+        if (e.pointerType && e.pointerType !== 'mouse') {
+          cursor.style.opacity = '0';
+          return;
+        }
+        cursor.style.opacity = '1';
         customCursorQuickToX(e.clientX);
         customCursorQuickToY(e.clientY);
       });
 
       // Event delegation for hover states to prevent registering duplicate listeners or memory leaks on navigation
       document.addEventListener('mouseover', (e) => {
+        if (isTouchDevice()) return;
         const hoverable = e.target.closest('a, button, .draggable-item, .stamp-pad-area, .btn, .custom-slider');
         if (hoverable) {
           gsap.to(cursor, { scale: 1.5, duration: 0.2, overwrite: "auto" });
@@ -500,8 +756,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
       // 360 Degree spin rotation micro-animation on mouse clicks
       const cursorVisual = cursor.querySelector('.cursor-visual');
-      document.addEventListener('pointerdown', () => {
-        if (cursorVisual) {
+      document.addEventListener('pointerdown', (e) => {
+        if (e.pointerType && e.pointerType !== 'mouse') return;
+        if (cursorVisual && !prefersReducedMotion()) {
           gsap.to(cursorVisual, { rotation: "+=360", duration: 0.3, ease: "power1.inOut", overwrite: "auto" });
         }
       });
@@ -537,6 +794,15 @@ document.addEventListener('DOMContentLoaded', () => {
     const draggables = document.querySelectorAll('.draggable-item');
     let topZIndex = 50;
 
+    if (draggables.length && !document.body.dataset.starTapDismissBound) {
+      document.body.dataset.starTapDismissBound = 'true';
+      document.addEventListener('pointerdown', (e) => {
+        if (!e.target.closest('.sticker-star')) {
+          document.querySelectorAll('.sticker-star.is-tapped').forEach(s => s.classList.remove('is-tapped'));
+        }
+      });
+    }
+
     draggables.forEach(item => {
       let randomRotation = (Math.random() - 0.5) * 8;
       if (item.classList.contains('note-pink')) {
@@ -547,6 +813,8 @@ document.addEventListener('DOMContentLoaded', () => {
       let isDragging = false;
       let startX, startY;
       let initialLeft, initialTop;
+      let activeScale = 1;
+      let movedDistance = 0;
 
       // Stop pointer events from bubbling up and triggering drag behavior on interactive list items
       item.querySelectorAll('input[type="checkbox"], label').forEach(el => {
@@ -568,9 +836,12 @@ document.addEventListener('DOMContentLoaded', () => {
         startY = e.clientY;
         initialLeft = item.offsetLeft;
         initialTop = item.offsetTop;
+        activeScale = getScaleFactor(item);
+        movedDistance = 0;
 
         document.addEventListener('pointermove', drag);
         document.addEventListener('pointerup', stopDrag);
+        document.addEventListener('pointercancel', stopDrag);
 
         document.body.style.userSelect = 'none';
         document.body.style.cursor = 'grabbing';
@@ -578,8 +849,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
       function drag(e) {
         if (!isDragging) return;
-        const dx = e.clientX - startX;
-        const dy = e.clientY - startY;
+        const rawDx = e.clientX - startX;
+        const rawDy = e.clientY - startY;
+        movedDistance = Math.max(movedDistance, Math.hypot(rawDx, rawDy));
+
+        const dx = rawDx / activeScale;
+        const dy = rawDy / activeScale;
 
         item.style.left = `${initialLeft + dx}px`;
         item.style.top = `${initialTop + dy}px`;
@@ -592,9 +867,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
         document.removeEventListener('pointermove', drag);
         document.removeEventListener('pointerup', stopDrag);
+        document.removeEventListener('pointercancel', stopDrag);
 
         document.body.style.userSelect = '';
         document.body.style.cursor = '';
+
+        if (movedDistance < 6 && item.classList.contains('sticker-star')) {
+          item.classList.toggle('is-tapped');
+        }
       }
     });
   }
@@ -1032,6 +1312,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // Lightbox Control Panel Events
     launchBtn.addEventListener('click', () => {
       lightbox.classList.add('active');
+      scaleArcadeLightbox();
       gameState = STATE_START;
       startOverlay.classList.remove('hidden');
       gameOverOverlay.classList.add('hidden');
@@ -1174,6 +1455,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // GSAP & SCROLLTRIGGER REVEALS
   function initGSAPReveals(isHome) {
     if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') return;
+    if (prefersReducedMotion()) return;
     gsap.registerPlugin(ScrollTrigger);
 
     // Disable ScrollTrigger.normalizeScroll entirely to prevent desktop trackpad lag issues
@@ -1225,12 +1507,13 @@ document.addEventListener('DOMContentLoaded', () => {
         });
       });
 
-      // Mobile: Simple light fade-up reveals as they enter viewport
+      // Tablet/Mobile: Light fade-up reveals as scaled folder stages enter viewport
       mm.add("(max-width: 1024px)", () => {
         folders.forEach(folder => {
-          gsap.from(folder, {
+          const animTarget = folder.closest('.scale-stage') || folder;
+          gsap.from(animTarget, {
             scrollTrigger: {
-              trigger: folder,
+              trigger: animTarget,
               start: 'top 88%',
               toggleActions: 'play none none none'
             },
@@ -1295,6 +1578,13 @@ document.addEventListener('DOMContentLoaded', () => {
     const mascotContainer = document.querySelector('.hero-mascot-container');
     
     if (mascotFrames.length === 0 || !mascotContainer) return;
+
+    if (prefersReducedMotion()) {
+      mascotFrames.forEach((frame, idx) => {
+        frame.classList.toggle('active', idx === 0);
+      });
+      return;
+    }
 
     let scrollProgress = 0;
     
@@ -1562,10 +1852,23 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
 
-    canvas.addEventListener('mousemove', (e) => {
+    let usingTouch = false;
+
+    function getCanvasPoint(clientX, clientY) {
       const rect = canvas.getBoundingClientRect();
-      playerX = e.clientX - rect.left;
-      playerY = e.clientY - rect.top;
+      const scaleX = canvasW / (rect.width || canvasW);
+      const scaleY = canvasH / (rect.height || canvasH);
+      return {
+        x: (clientX - rect.left) * scaleX,
+        y: (clientY - rect.top) * scaleY
+      };
+    }
+
+    canvas.addEventListener('mousemove', (e) => {
+      usingTouch = false;
+      const pt = getCanvasPoint(e.clientX, e.clientY);
+      playerX = pt.x;
+      playerY = pt.y;
       
       // Pause if cursor exits box boundary
       if (
@@ -1576,16 +1879,44 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
 
+    canvas.addEventListener('touchstart', (e) => {
+      if (!e.touches.length) return;
+      usingTouch = true;
+      if (gameState === 'PLAYING') e.preventDefault();
+      const pt = getCanvasPoint(e.touches[0].clientX, e.touches[0].clientY);
+      playerX = Math.max(playerRadius, Math.min(canvasW - playerRadius, pt.x));
+      playerY = Math.max(playerRadius, Math.min(canvasH - playerRadius, pt.y));
+    }, { passive: false });
+
+    canvas.addEventListener('touchmove', (e) => {
+      if (!e.touches.length) return;
+      usingTouch = true;
+      if (gameState === 'PLAYING') e.preventDefault();
+      const pt = getCanvasPoint(e.touches[0].clientX, e.touches[0].clientY);
+      playerX = Math.max(playerRadius, Math.min(canvasW - playerRadius, pt.x));
+      playerY = Math.max(playerRadius, Math.min(canvasH - playerRadius, pt.y));
+    }, { passive: false });
+
     canvas.addEventListener('mouseleave', () => {
-      if (gameState === 'PLAYING') pauseGame();
+      if (!usingTouch && gameState === 'PLAYING') pauseGame();
     });
 
     canvas.addEventListener('mouseenter', () => {
-      if (gameState === 'PAUSED') resumeGame();
+      if (!usingTouch && gameState === 'PAUSED') resumeGame();
+    });
+
+    window.addEventListener('resize', () => {
+      if (gameState === 'START' || gameState === 'GAMEOVER') {
+        resizeCanvas();
+      }
     });
 
     function startGame() {
       resizeCanvas(); // Recalculate layout dimensions on game start for correct Retina sizing
+      if (usingTouch || isTouchDevice() || (playerX === 0 && playerY === 0)) {
+        playerX = canvasW / 2;
+        playerY = canvasH / 2;
+      }
       gameState = 'PLAYING';
       score = 0;
       scoreVal.textContent = score;
@@ -1604,7 +1935,9 @@ document.addEventListener('DOMContentLoaded', () => {
       gameState = 'PAUSED';
       overlay.style.display = 'flex';
       overlayTitle.textContent = 'PAUSED';
-      overlayInst.textContent = 'Move cursor over screen to resume!';
+      overlayInst.textContent = usingTouch || isTouchDevice()
+        ? 'Tap resume & drag inside screen!'
+        : 'Move cursor over screen to resume!';
       startBtn.textContent = 'TAP TO RESUME';
       startBtn.style.display = 'block';
     }
@@ -1613,6 +1946,7 @@ document.addEventListener('DOMContentLoaded', () => {
       resizeCanvas(); // Recalculate layout dimensions on game resume
       gameState = 'PLAYING';
       overlay.style.display = 'none';
+      startBtn.style.display = 'none';
       const now = Date.now();
       lastSpawnTime = now;
       lastScoreTime = now;
@@ -1659,6 +1993,18 @@ document.addEventListener('DOMContentLoaded', () => {
       }
       ctx.stroke();
 
+      if (usingTouch || isTouchDevice()) {
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(playerX, playerY, playerRadius, 0, Math.PI * 2);
+        ctx.fillStyle = '#0D0D0D';
+        ctx.fill();
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = '#FF552E';
+        ctx.stroke();
+        ctx.restore();
+      }
+
       if (now - lastScoreTime >= 1000) {
         score += 1;
         scoreVal.textContent = score;
@@ -1701,7 +2047,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
     let isDragging = false;
     let startX = 0, startY = 0;
+    let baseX = 0, baseY = 0;
     let currentX = 0, currentY = 0;
+    let activeScale = 1;
     const originalTransform = 'translate(-50%, 0) rotate(0deg)';
     
     matchstick.addEventListener('mousedown', startDrag);
@@ -1711,12 +2059,15 @@ document.addEventListener('DOMContentLoaded', () => {
       isDragging = true;
       matchstick.classList.add('dragging');
       matchstick.style.transition = 'none';
+      activeScale = getScaleFactor(matchstick);
       
       const clientX = e.type.startsWith('touch') ? e.touches[0].clientX : e.clientX;
       const clientY = e.type.startsWith('touch') ? e.touches[0].clientY : e.clientY;
       
-      startX = clientX - currentX;
-      startY = clientY - currentY;
+      startX = clientX;
+      startY = clientY;
+      baseX = currentX;
+      baseY = currentY;
       
       document.addEventListener('mousemove', drag);
       document.addEventListener('touchmove', drag, { passive: false });
@@ -1734,8 +2085,8 @@ document.addEventListener('DOMContentLoaded', () => {
       const clientX = e.type.startsWith('touch') ? e.touches[0].clientX : e.clientX;
       const clientY = e.type.startsWith('touch') ? e.touches[0].clientY : e.clientY;
       
-      currentX = clientX - startX;
-      currentY = clientY - startY;
+      currentX = baseX + (clientX - startX) / activeScale;
+      currentY = baseY + (clientY - startY) / activeScale;
       
       matchstick.style.transform = `translate(calc(-50% + ${currentX}px), ${currentY}px) rotate(0deg)`;
       checkStrike(clientX, clientY);
