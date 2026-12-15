@@ -12,7 +12,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&family=Space+Grotesk:wght@400;500;700;900&family=Syne:wght@700;800&display=swap" rel="stylesheet">
 
   <!-- CSS Stylesheet -->
-  <link rel="stylesheet" href="../main_v7_7_1.css">
+  <link rel="stylesheet" href="../main_v7_7_1.css?v=7.8.0">
 
   <style>
     /* ── Section divider ────────────────────────────── */
@@ -177,7 +177,33 @@
       box-shadow: 0 24px 80px rgba(0,0,0,0.7);
     }
 
+    @media (max-width: 1023px) {
+      .pf-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 20px !important;
+      }
+      .pf-divider {
+        margin: 40px 0 22px;
+      }
+    }
+
     @media (max-width: 600px) {
+      .pf-grid {
+        grid-template-columns: 1fr !important;
+        gap: 18px !important;
+        margin-bottom: 32px !important;
+      }
+      .pf-social-list {
+        gap: 22px !important;
+      }
+      .pf-divider {
+        margin: 32px 0 18px;
+        gap: 10px;
+      }
+      .pf-divider-tag {
+        font-size: 0.65rem;
+        padding: 4px 10px;
+      }
       .pf-card-foot { padding: 10px 12px; }
     }
   </style>
@@ -271,8 +297,20 @@
             <span class="status-dot pulsing"></span>
             <span class="status-txt">AVAILABLE FOR CONTRACT</span>
           </div>
+          <button type="button" class="mobile-menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+            <span></span><span></span><span></span>
+          </button>
         </div>
         <div id="ruler-marker"><div class="marker-pin"></div></div>
+      </div>
+      <div class="mobile-nav-drawer" aria-hidden="true">
+        <nav class="mobile-nav-links">
+          <a href="../index.html#about" class="mobile-nav-item"><span>01. ABOUT</span><span>→</span></a>
+          <a href="../index.html#work" class="mobile-nav-item"><span>02. WORK</span><span>→</span></a>
+          <a href="../index.html#quests" class="mobile-nav-item"><span>03. QUESTS</span><span>→</span></a>
+          <a href="../index.html#game" class="mobile-nav-item"><span>04. CURSOR LAB</span><span>→</span></a>
+          <a href="../index.html#contact" class="mobile-nav-item"><span>05. CONTACT</span><span>→</span></a>
+        </nav>
       </div>
     </header>
 
@@ -422,7 +460,7 @@
   <!-- GSAP -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
-  <script src="../script_v4_7_1.js"></script>
+  <script src="../script_v4_7_1.js?v=4.8.0"></script>
 
   <script>
     document.addEventListener('DOMContentLoaded', () => {

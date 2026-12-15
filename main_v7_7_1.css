@@ -108,7 +108,7 @@ body.cs-inglu-theme .case-study-visual .visual-container {
 html {
   scroll-behavior: auto;
   background-color: var(--color-bg);
-  height: 100%;
+  min-height: 100%;
   margin: 0;
   padding: 0;
   overflow-x: clip;
@@ -237,10 +237,8 @@ p {
   width: 100%;
   max-width: 1440px;
   margin: 0 auto;
-  padding: calc(var(--nav-height, 70px) + 10px) 4% 0px 4% !important; /* Matches 80px on desktop and tracks scaled ruler nav height */
-  transform: rotate(var(--desk-tilt));
-  transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1);
-  overflow-x: clip;
+  padding: calc(var(--nav-height, 70px) + 10px) 4% 0px 4% !important; /* Matches 80px on desktop and tracks ruler nav height */
+  box-sizing: border-box;
 }
 
 /* --- 3. STICKY RULER NAVIGATION --- */
@@ -519,6 +517,7 @@ p {
 
 /* --- 5. HERO SECTION --- */
 .hero-section {
+  width: 100%;
   min-height: calc(90vh - 80px);
   display: flex;
   flex-direction: column;
@@ -1040,6 +1039,7 @@ p {
 .quests-section,
 .game-section,
 .contact-section {
+  width: 100%;
   padding-top: 70px;
   padding-bottom: 70px;
 }
@@ -1296,6 +1296,7 @@ p {
   flex-direction: column;
   gap: 0;
   position: relative;
+  width: 100%;
   max-width: 1340px; /* Expanded grid size */
   margin: 0 auto;
 }
@@ -1398,7 +1399,6 @@ p {
   --tab-gap: clamp(6px, 1.5vw, 16px); /* Proper spacing gap */
   z-index: var(--i);
   box-sizing: border-box;
-  will-change: transform, opacity;
 }
 
 /* Horizontal alignment of tabs */
@@ -1903,8 +1903,9 @@ p {
 }
 
 .game-intro {
-  margin-bottom: 45px;
+  margin: 0 auto 45px auto;
   max-width: 600px;
+  width: 100%;
   text-align: center;
 }
 
@@ -1928,6 +1929,7 @@ p {
 .game-box-wrapper {
   width: 100%;
   max-width: 800px;
+  margin: 0 auto;
   padding: 0 30px;
   box-sizing: border-box;
 }
@@ -2089,9 +2091,11 @@ p {
 
 main.workspace {
   padding-bottom: 0 !important; /* Touch viewport bottom edge */
+  width: 100%;
   flex: 1;
   display: flex;
   flex-direction: column;
+  align-items: center;
 }
 
 .matchbox-container {
@@ -2341,131 +2345,698 @@ main.workspace {
 }
 
 
-/* --- 13. PROPORTIONAL SCALING SYSTEM --- */
-.scale-stage {
-  position: relative;
-  width: 100%;
-  margin: 0 auto;
-  overflow: visible;
-}
-
-.scale-stage.is-scaled-stage {
-  flex: 0 0 auto;
-}
-
-.scale-inner {
-  width: 100%;
-  overflow: visible;
-}
-
-.scale-stage.is-scaled-stage > .scale-inner {
-  transform-origin: top left;
-  will-change: transform;
-}
-
-/* Keep 1440px desktop pink note inside viewport bounds without changing composition */
-@media (max-width: 1480px) {
-  .draggable-item.sticky-note.note-pink {
-    left: calc(100% - 220px) !important;
-  }
-}
-
-/* Ruler Navigation proportional single-row scaling */
-.ruler-nav.is-scaled-nav .ruler-container {
+/* --- 13. RESPONSIVE SYSTEM & MOBILE RULER NAVIGATION --- */
+.mobile-menu-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
   align-items: center;
+  gap: 3px;
+  width: 32px;
+  height: 28px;
+  background-color: var(--color-yellow);
+  border: 2px solid var(--color-border);
+  box-shadow: 2px 2px 0px var(--color-border);
+  cursor: pointer;
+  padding: 0;
+  margin-bottom: 4px;
+  flex-shrink: 0;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
 }
 
-.ruler-nav.is-scaled-nav .scale-stage.is-scaled-stage {
-  margin: 0;
+.mobile-menu-toggle:active {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0px var(--color-border);
 }
 
-.ruler-nav.is-scaled-nav .nav-item {
-  padding: 14px 10px;
+.mobile-menu-toggle span {
+  display: block;
+  width: 14px;
+  height: 2px;
+  background-color: var(--color-border);
+  transition: transform 0.2s ease, opacity 0.2s ease;
 }
 
-/* Hero proportional scaling: lock internal logo max-height so vh never double-scales */
-.hero-section.has-scaled-hero {
-  min-height: 0;
-  padding: clamp(14px, 3vw, 40px) 0 clamp(28px, 5vw, 60px) 0;
+.mobile-menu-toggle.is-open {
+  background-color: var(--color-pink);
 }
 
-.hero-container.is-scaled .hero-title-frame {
-  width: 1120px;
-  max-width: none;
-  padding: 40px 140px;
+.mobile-menu-toggle.is-open span:nth-child(1) {
+  transform: translateY(5px) rotate(45deg);
 }
 
-.hero-container.is-scaled .hero-logo-img {
-  max-height: 765px;
+.mobile-menu-toggle.is-open span:nth-child(2) {
+  opacity: 0;
 }
 
-.hero-container.is-scaled .draggable-item.sticky-note.note-pink {
-  left: calc(100% - 220px) !important;
+.mobile-menu-toggle.is-open span:nth-child(3) {
+  transform: translateY(-5px) rotate(-45deg);
+}
+
+.mobile-nav-drawer {
+  display: none;
+  position: fixed;
+  top: var(--nav-height, 64px);
+  left: 0;
+  width: 100%;
+  background-color: var(--color-bg);
+  background-image:
+    linear-gradient(to right, var(--grid-color) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-color) 1px, transparent 1px);
+  background-size: 40px 40px;
+  border-bottom: 3.5px solid var(--color-border);
+  box-shadow: 0 10px 0 rgba(26, 26, 26, 0.14);
+  z-index: 999;
+  padding: 18px 5% 24px;
+  box-sizing: border-box;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-10px);
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+}
+
+.mobile-nav-drawer.is-open {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.mobile-nav-links {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.mobile-nav-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  font-family: var(--font-sans);
+  font-weight: 800;
+  font-size: 0.95rem;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+  color: var(--color-txt);
+  background-color: #FFFFFF;
+  border: 2.5px solid var(--color-border);
+  box-shadow: 4px 4px 0px var(--color-border);
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.12s ease;
+}
+
+.mobile-nav-item:hover,
+.mobile-nav-item.active {
+  background-color: var(--color-yellow);
+}
+
+.mobile-nav-item:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0px var(--color-border);
+}
+
+/* Keep 1440px-1480px desktop pink note inside viewport bounds without changing composition */
+@media (min-width: 1024px) and (max-width: 1480px) {
+  .draggable-item.sticky-note.note-pink {
+    left: calc(100% - 235px) !important;
+  }
 }
 
 .draggable-item {
   touch-action: none;
 }
 
-/* About proportional scaling */
-.about-section.has-scaled-about {
-  padding-top: clamp(28px, 5vw, 70px);
-  padding-bottom: clamp(28px, 5vw, 70px);
+/* --- LAPTOP / COMPACT DESKTOP (1024px - 1439px) --- */
+@media (max-width: 1439px) {
+  .project-folder {
+    top: 96px;
+    height: clamp(500px, calc(100vh - 135px), 700px);
+    margin-bottom: 240px;
+  }
+
+  .project-folder:last-of-type {
+    margin-bottom: 240px !important;
+  }
+
+  .work-more-btn-wrap {
+    margin-top: -175px;
+  }
+
+  .folder-body {
+    padding: clamp(32px, 3.8vw, 56px) clamp(36px, 4.8vw, 68px);
+  }
+
+  .folder-content {
+    grid-gap: clamp(28px, 3.5vw, 52px);
+  }
+
+  .visual-container {
+    height: clamp(320px, calc(100vh - 280px), 480px);
+  }
+
+  .case-study-visual .visual-container {
+    height: auto;
+    aspect-ratio: 16 / 9;
+  }
+
+  .case-study-image-block .visual-container {
+    height: clamp(340px, 46vw, 520px);
+  }
 }
 
-.about-container.is-scaled {
-  min-height: 0;
+@media (max-width: 1340px) and (min-width: 1024px) {
+  .hero-title-frame {
+    padding: 32px clamp(48px, 6vw, 90px);
+    max-width: calc(100% - 130px);
+  }
+
+  .hero-title-logo-wrap {
+    transform: translateX(-14px);
+  }
+
+  .hero-logo-img {
+    max-height: clamp(240px, 40vw, 480px);
+  }
+
+  .hero-mascot-container {
+    width: clamp(105px, 11vw, 145px);
+    height: clamp(105px, 11vw, 145px);
+    left: calc(100% - 48px);
+    top: -22px;
+  }
+
+  .draggable-item.sticky-note.note-yellow {
+    left: -58px !important;
+    top: -24px !important;
+    width: 215px;
+    padding: 18px;
+  }
+
+  .draggable-item.polaroid-frame {
+    left: -62px !important;
+    top: 310px !important;
+    width: 175px;
+    padding: 10px 10px 20px;
+  }
+
+  .draggable-item.sticky-note.note-pink {
+    left: calc(100% - 220px) !important;
+    top: 310px !important;
+    width: 245px;
+    padding: 18px;
+  }
+
+  .draggable-item.sticker.sticker-star {
+    left: calc(100% - 54px) !important;
+    top: 145px !important;
+  }
+
+  .about-tagline-wrap {
+    left: calc(50% - 295px);
+  }
+
+  .work-tagline-wrap {
+    left: calc(50% - 405px);
+  }
+
+  .quests-board {
+    gap: 20px;
+  }
+
+  .quest-card {
+    padding: 30px 18px 22px;
+  }
 }
 
-/* Work folders: sticky stacking on >=1025px, proportionally scaled 2-col desktop folders on <=1024px */
-.work-container .scale-stage.is-scaled-stage {
-  margin-bottom: clamp(18px, 4vw, 42px);
+@media (max-width: 1180px) and (min-width: 1024px) {
+  .hero-title-frame {
+    padding: 40px 110px;
+    max-width: calc(100% - 110px);
+  }
+
+  .hero-logo-img {
+    max-height: 290px;
+  }
+
+  .draggable-item.sticky-note.note-yellow {
+    width: 190px;
+    padding: 14px;
+    left: -48px !important;
+  }
+
+  .draggable-item.polaroid-frame {
+    width: 155px;
+    padding: 8px 8px 16px;
+    top: 265px !important;
+    left: -48px !important;
+  }
+
+  .draggable-item.sticky-note.note-pink {
+    width: 220px;
+    padding: 14px;
+    top: 265px !important;
+    left: calc(100% - 190px) !important;
+  }
 }
 
-.work-container .scale-stage.is-scaled-stage:last-of-type {
-  margin-bottom: 0;
-}
+/* --- TABLET & COMPACT VIEWPORTS (<= 1023px) --- */
+@media (max-width: 1023px) {
+  :root {
+    --nav-height: 64px;
+  }
 
-.project-folder.is-scaled {
-  position: relative;
-  top: 0;
-  height: 640px;
-  margin-bottom: 0 !important;
-}
+  .ruler-nav {
+    height: 64px;
+  }
 
-.project-folder.is-scaled .visual-container {
-  height: 460px;
-}
+  .workspace {
+    padding-top: 76px !important;
+  }
 
-.work-more-btn-wrap.is-scaled {
-  margin-top: 28px !important;
-}
+  .nav-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
 
-/* Quests / Game / Contact section proportional vertical padding when scaled */
-.quests-section.has-scaled-quests,
-.game-section.has-scaled-game {
-  padding-top: clamp(28px, 5vw, 80px);
-  padding-bottom: clamp(32px, 6vw, 80px);
-}
+  .nav-links {
+    display: none;
+  }
 
-.contact-section.matchbox-pad.has-scaled-contact {
-  padding: clamp(24px, 4vw, 45px) 4% clamp(20px, 3.5vw, 35px);
-}
+  .nav-status {
+    margin-left: auto;
+    font-size: 0.72rem;
+    top: 0;
+  }
 
-/* North Light 2-col hero & Footer nav proportional scaling */
-.case-study-hero.is-scaled {
-  margin-bottom: 0;
-}
+  .mobile-menu-toggle {
+    display: inline-flex;
+  }
 
-.case-study-footer-nav.is-scaled {
-  margin-top: 40px;
-  margin-bottom: 30px;
-}
+  .mobile-nav-drawer {
+    display: block;
+  }
 
-@media (max-width: 1024px) {
+  /* Hero section adapted cleanly without vertical bloat or overlaps */
+  .hero-section {
+    min-height: auto;
+    padding: 14px 0 36px;
+  }
+
+  .hero-meta-row {
+    gap: 10px;
+    margin-bottom: 18px;
+    width: 100%;
+    max-width: 520px;
+    flex-wrap: nowrap;
+  }
+
+  .hero-badge {
+    min-width: 0;
+    flex: 1 1 0;
+    padding: 8px 10px;
+    justify-content: center;
+  }
+
+  .hero-badge span {
+    font-size: 0.58rem;
+  }
+
+  .hero-badge strong {
+    font-size: 0.72rem;
+    line-height: 1.2;
+  }
+
+  .hero-title-frame {
+    flex-direction: row;
+    width: 100%;
+    max-width: 100%;
+    padding: 26px 18px;
+    margin-bottom: 18px;
+  }
+
+  .frame-label.top-left {
+    top: 8px;
+    left: 10px;
+    font-size: 0.58rem;
+  }
+
+  .frame-label.bottom-right {
+    bottom: 8px;
+    right: 10px;
+    font-size: 0.58rem;
+  }
+
+  .hero-title-wrapper {
+    width: 100%;
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 4px 0;
+  }
+
+  .hero-title-logo-wrap {
+    transform: none;
+    min-width: 0;
+    flex: 1 1 auto;
+    width: auto;
+    max-width: calc(100% - 92px);
+    margin: 0;
+  }
+
+  .hero-logo-img {
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    max-height: clamp(160px, 38vw, 310px);
+    object-fit: contain;
+  }
+
+  .hero-mascot-container {
+    position: relative;
+    left: auto;
+    top: auto;
+    flex: 0 0 auto;
+    width: clamp(64px, 13vw, 96px);
+    height: clamp(64px, 13vw, 96px);
+    margin-left: 0;
+    margin-top: 2px;
+  }
+
+  /* Amazing star tucked right under the mascot next to PARTH Design */
+  .hero-title-wrapper .sticker-star {
+    position: absolute !important;
+    right: 4px !important;
+    bottom: 2px !important;
+    top: auto !important;
+    left: auto !important;
+    transform: rotate(6deg);
+    cursor: pointer;
+    box-shadow: none !important;
+    z-index: 6;
+    touch-action: manipulation;
+  }
+
+  .hero-title-wrapper .sticker-star svg {
+    width: 58px;
+    height: 58px;
+  }
+
+  .hero-title-wrapper .sticker-star .sticker-label {
+    font-size: 0.72rem;
+    margin-top: 18px;
+    padding: 1px 6px;
+  }
+
+  .hero-title-wrapper .sticker-star .sticker-tooltip {
+    left: auto;
+    right: 0;
+    transform: rotate(-3deg) scale(0.85);
+    max-width: min(230px, 72vw);
+    white-space: normal;
+    text-align: center;
+  }
+
+  .hero-title-wrapper .sticker-star.is-tapped .sticker-tooltip {
+    transform: rotate(-3deg) scale(1);
+  }
+
+  .desktop-items {
+    position: relative;
+    top: auto;
+    left: auto;
+    width: 100%;
+    max-width: 620px;
+    height: auto;
+    margin: 0 auto 20px auto;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    align-items: center;
+    pointer-events: auto;
+  }
+
+  .desktop-items .draggable-item {
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0;
+    box-sizing: border-box;
+    cursor: pointer;
+    touch-action: pan-y;
+    justify-self: center;
+  }
+
+  .desktop-items .sticky-note {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 12px 10px;
+  }
+
+  .desktop-items .sticky-note.note-yellow {
+    transform: rotate(-2deg);
+    background-color: rgba(255, 252, 229, 0.92);
+  }
+
+  .desktop-items .sticky-note.note-pink {
+    transform: rotate(1.5deg);
+    background-color: rgba(252, 228, 236, 0.92);
+  }
+
+  .desktop-items .polaroid-frame {
+    transform: rotate(-1.5deg);
+    max-width: 100% !important;
+    padding: 8px 8px 12px;
+    margin: 0 auto;
+    align-self: center;
+  }
+
+  .hero-cta-row {
+    gap: 14px;
+    margin-top: 2px;
+    flex-wrap: nowrap;
+    justify-content: center;
+  }
+
+  .sketchy-arrow-container {
+    top: 0;
+  }
+
+  .sketchy-arrow {
+    width: 78px;
+    height: auto;
+  }
+
+  .arrow-caption {
+    font-size: 0.9rem;
+    white-space: nowrap;
+  }
+
+  .hero-cta-row .btn-huge {
+    font-size: 1rem;
+    padding: 13px 22px;
+    white-space: nowrap;
+  }
+
+  /* About section */
+  .about-section {
+    padding-top: 48px;
+    padding-bottom: 48px;
+  }
+
+  .about-container {
+    min-height: auto;
+  }
+
+  .about-tagline-wrap,
+  .work-tagline-wrap {
+    position: relative;
+    left: auto;
+    top: auto;
+    margin: 0 auto 10px auto;
+    transform: rotate(-5deg);
+    align-items: center;
+  }
+
+  .about-tagline,
+  .work-tagline {
+    font-size: clamp(1.35rem, 4.5vw, 1.85rem);
+  }
+
+  .about-box {
+    padding: 10px 28px;
+    margin-bottom: 24px;
+    font-size: clamp(1.85rem, 6vw, 2.6rem);
+  }
+
+  .about-statement {
+    font-size: clamp(1.25rem, 4vw, 1.85rem);
+    line-height: 1.45;
+    margin-bottom: 30px;
+  }
+
+  .about-inline-avatar {
+    height: clamp(38px, 8.5vw, 54px);
+  }
+
+  .about-inline-icon {
+    width: 24px;
+    height: 24px;
+  }
+
+  .about-skills-row {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .skill-pill {
+    font-size: clamp(0.85rem, 2.4vw, 1.05rem);
+    padding: 10px 20px;
+  }
+
+  /* Work project folders: sticky overlapping scroll stack on tablet & mobile too */
   .work-section {
-    padding-top: clamp(28px, 5vw, 70px);
-    padding-bottom: clamp(28px, 5vw, 70px);
+    padding-top: 48px;
+    padding-bottom: 48px;
+  }
+
+  .project-folder {
+    position: sticky;
+    top: 80px;
+    height: clamp(500px, calc(100dvh - 115px), 660px);
+    margin-bottom: 170px;
+    --tab-width: min(170px, 46%);
+    --tab-height: 42px;
+  }
+
+  .project-folder:last-of-type {
+    margin-bottom: 130px !important;
+  }
+
+  .folder-tab {
+    left: calc(var(--i) * min(38px, 11%)) !important;
+  }
+
+  .tab-text {
+    letter-spacing: 0.08em;
+    font-size: clamp(0.58rem, 2.2vw, 0.72rem);
+    white-space: nowrap;
+  }
+
+  .folder-body {
+    padding: clamp(22px, 3.5vw, 34px);
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .folder-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 16px;
+    height: 100%;
+  }
+
+  .project-info {
+    height: auto;
+    flex: 0 0 auto;
+    gap: 0;
+  }
+
+  .project-date {
+    font-size: 0.75rem;
+    margin-bottom: 6px;
+  }
+
+  .project-title {
+    font-size: clamp(1.55rem, 5.5vw, 2.3rem);
+    margin-bottom: 8px;
+  }
+
+  .project-desc {
+    font-size: clamp(0.85rem, 2.5vw, 1rem);
+    line-height: 1.45;
+    margin-bottom: 12px;
+  }
+
+  .view-project-link {
+    font-size: 0.85rem;
+    margin-bottom: 12px;
+  }
+
+  .project-tags {
+    gap: 8px;
+  }
+
+  .folder-tag {
+    font-size: 0.66rem;
+    padding: 8px 14px 5px 11px;
+  }
+
+  .project-visual {
+    flex: 1 1 0;
+    min-height: 140px;
+    width: 100%;
+  }
+
+  .project-visual .visual-container {
+    max-width: 100%;
+    width: 100%;
+    height: 100%;
+    max-height: 310px;
+    min-height: 150px;
+  }
+
+  .work-more-btn-wrap {
+    margin-top: -65px !important;
+    margin-bottom: 0;
+  }
+
+  .work-more-btn-wrap .btn {
+    padding: 16px 34px;
+    font-size: clamp(1.05rem, 3.6vw, 1.5rem);
+  }
+
+  /* Quests */
+  .quests-section {
+    padding-top: 48px;
+    padding-bottom: 48px;
+  }
+
+  .quests-board {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px;
+  }
+
+  /* Game */
+  .game-section {
+    padding-top: 48px;
+    padding-bottom: 64px;
+  }
+
+  .game-box-wrapper {
+    padding: 0;
+    max-width: 680px;
+  }
+
+  /* Projects Archive */
+  .archive-gallery-grid {
+    gap: 44px 28px;
+  }
+
+  .archive-item {
+    padding: 20px 24px;
+    flex-wrap: wrap;
+    gap: 16px;
   }
 }
 
@@ -3608,11 +4179,6 @@ main.workspace {
   }
 }
 
-/* Optimize section repaint times on GSAP reveals */
-section {
-  will-change: transform, opacity;
-}
-
 /* --- 14. PREMIUM SYSTEM ASSETS PRELOADER --- */
 #preloader {
   position: fixed;
@@ -3875,6 +4441,7 @@ body.is-loading #custom-cursor {
   opacity: 1;
   transition: opacity 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
   will-change: opacity;
+  width: 100%;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
@@ -6092,6 +6659,663 @@ body.page-transitioning #app-container {
   .visual-handle {
     width: clamp(6px, 1.4vw, 10px);
     height: clamp(6px, 1.4vw, 10px);
+  }
+}
+
+/* --- FLAPPY DRAGON, ARCHIVE, MATCHBOX & CASE STUDIES TABLET/MOBILE --- */
+@media (max-width: 1023px) {
+  .case-study-hero {
+    grid-template-columns: 1fr;
+    grid-gap: 36px;
+    margin-bottom: 48px;
+  }
+
+  .spec-sheet-grid {
+    flex-direction: column;
+    gap: 36px;
+  }
+
+  .sheet-binder-clips {
+    padding: 0 48px;
+  }
+
+  .manual-screens-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+  }
+
+  .addictive-sticky {
+    right: 8px;
+    bottom: -22px;
+  }
+}
+
+@media (max-width: 767px) {
+  /* Cohesive mobile typography & display heading scale */
+  .quests-title,
+  .game-title,
+  .contact-title {
+    font-size: clamp(2rem, 8.2vw, 2.75rem);
+  }
+
+  .quests-handwritten-intro,
+  .game-handwritten {
+    font-size: clamp(1.2rem, 4.2vw, 1.45rem);
+  }
+
+  .case-study-title {
+    font-size: clamp(2.1rem, 8.5vw, 3.4rem) !important;
+  }
+
+  /* Hero compact mobile hierarchy */
+  .hero-meta-row {
+    gap: 8px;
+    margin-bottom: 14px;
+    flex-wrap: nowrap;
+  }
+
+  .hero-badge {
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 6px 8px;
+    border-width: 2.5px;
+    box-shadow: 3px 3px 0px var(--color-border);
+  }
+
+  .hero-badge span {
+    font-size: 0.5rem;
+    margin-bottom: 1px;
+  }
+
+  .hero-badge strong {
+    font-size: 0.62rem;
+    line-height: 1.15;
+  }
+
+  .hero-title-logo-wrap {
+    max-width: calc(100% - 76px);
+  }
+
+  .hero-mascot-container {
+    width: 58px;
+    height: 58px;
+  }
+
+  .hero-title-wrapper .sticker-star {
+    right: 2px !important;
+    bottom: 0 !important;
+  }
+
+  .hero-title-wrapper .sticker-star svg {
+    width: 46px;
+    height: 46px;
+  }
+
+  .hero-title-wrapper .sticker-star .sticker-label {
+    font-size: 0.62rem;
+    margin-top: 14px;
+    padding: 1px 4px;
+  }
+
+  .desktop-items {
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+
+  .desktop-items .sticky-note {
+    height: 100%;
+    max-width: 100% !important;
+    padding: 8px 6px;
+  }
+
+  .desktop-items .note-header {
+    padding-bottom: 3px;
+    margin-bottom: 4px;
+  }
+
+  .desktop-items .note-dots {
+    font-size: 0.55rem;
+  }
+
+  .desktop-items .item-pin {
+    width: 9px;
+    height: 9px;
+    top: -6px;
+  }
+
+  .desktop-items .item-tape,
+  .desktop-items .polaroid-tape {
+    width: 40px;
+    height: 11px;
+    top: -7px;
+  }
+
+  .desktop-items .handwritten {
+    font-size: 0.64rem;
+    line-height: 1.14;
+  }
+
+  .desktop-items .sticky-note.note-pink .monospace-caps {
+    font-size: 0.68rem;
+    margin-bottom: 4px;
+    padding-bottom: 3px;
+  }
+
+  .desktop-items .todo-list li {
+    font-size: 0.56rem;
+    gap: 4px;
+    margin-bottom: 4px;
+  }
+
+  .desktop-items .todo-list li input[type="checkbox"] {
+    width: 11px;
+    height: 11px;
+    border-width: 1.5px;
+    box-shadow: 1px 1px 0 var(--color-border);
+  }
+
+  .desktop-items .polaroid-frame {
+    max-width: 100% !important;
+    padding: 5px 5px 8px;
+  }
+
+  .desktop-items .polaroid-caption {
+    font-size: 0.64rem;
+    margin-top: 4px;
+  }
+
+  .project-folder {
+    top: 72px;
+    height: clamp(450px, calc(100dvh - 102px), 570px);
+    margin-bottom: 140px;
+    --tab-width: min(142px, 46%);
+    --tab-height: 38px;
+  }
+
+  .project-folder:last-of-type {
+    margin-bottom: 110px !important;
+  }
+
+  .folder-tab {
+    left: calc(var(--i) * min(34px, 11%)) !important;
+  }
+
+  .folder-body {
+    padding: 18px 16px;
+  }
+
+  .folder-content {
+    gap: 12px;
+  }
+
+  .project-visual .visual-container {
+    max-height: 235px;
+    min-height: 135px;
+  }
+
+  .work-more-btn-wrap {
+    margin-top: -55px !important;
+  }
+
+  /* Quests */
+  .quests-container {
+    padding: 0 6px;
+  }
+
+  .quests-board {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .quest-card {
+    min-height: 0;
+  }
+
+  /* Cursor Dodge Game */
+  .game-screen-wrapper {
+    height: clamp(250px, 64vw, 310px);
+  }
+
+  .game-hud {
+    padding: 10px 14px;
+  }
+
+  .overlay-title {
+    font-size: 1.7rem;
+  }
+
+  .overlay-instructions {
+    font-size: 1.05rem;
+  }
+
+  /* Matchbox Contact Footer */
+  .contact-section.matchbox-pad {
+    padding: 36px 18px 28px;
+    border-radius: 18px 18px 0 0 !important;
+  }
+
+  .vintage-labels-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    max-width: 340px;
+  }
+
+  .matchbox-side-label {
+    width: 100%;
+    height: 42px;
+  }
+
+  .btn-match-email {
+    padding: 12px 24px;
+    max-width: 100%;
+  }
+
+  #matchstick-follower {
+    display: none !important;
+  }
+
+  /* Projects Archive */
+  .archive-gallery-grid {
+    grid-template-columns: 1fr;
+    gap: 48px;
+    margin-top: 28px;
+  }
+
+  .playground-archive-section {
+    margin: 56px auto 64px;
+    padding: 0;
+  }
+
+  .archive-item {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 18px;
+    gap: 14px;
+  }
+
+  .archive-item-meta {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    width: 100%;
+  }
+
+  .archive-item-title-wrap {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .archive-rating-wrap {
+    margin-left: 0;
+    padding-right: 0;
+  }
+
+  .rating-tooltip {
+    left: 0;
+    right: auto;
+    transform: none;
+  }
+
+  /* Case Studies Navigation & Visuals */
+  .case-study-footer-nav {
+    flex-direction: column;
+    gap: 14px;
+    align-items: stretch;
+    margin-top: 48px;
+    margin-bottom: 32px;
+    padding-top: 28px;
+  }
+
+  .cs-nav-btn {
+    text-align: center;
+    padding: 12px 18px;
+    font-size: 0.85rem;
+  }
+
+  /* Flappy Dragon */
+  .arcade-spec-sheet {
+    padding: 48px 18px 28px !important;
+  }
+
+  .sheet-binder-clips {
+    padding: 0 24px;
+  }
+
+  .crt-monitor {
+    padding: 14px;
+    border-radius: 14px;
+  }
+
+  .crt-hud {
+    top: 10px;
+    left: 10px;
+    right: 10px;
+  }
+
+  .crt-hud .pixel-font {
+    font-size: 0.7rem;
+  }
+
+  .mockup-pillar {
+    width: 34px;
+  }
+
+  .addictive-sticky {
+    width: 112px;
+    padding: 10px 8px;
+    right: 6px;
+    bottom: -18px;
+  }
+
+  .addictive-sticky .sticky-text {
+    font-size: 0.95rem;
+  }
+
+  .manual-clipboard {
+    padding: 28px 16px;
+  }
+
+  .manual-screens-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .arcade-cabinet-frame .folder-close-btn {
+    top: 8px !important;
+    right: 8px !important;
+    padding: 6px 10px;
+    font-size: 0.7rem;
+  }
+
+  .cabinet-marquee {
+    font-size: 1.15rem;
+    padding: 10px 70px 10px 12px;
+  }
+
+  .cabinet-screen-area {
+    padding: 12px;
+  }
+
+  #flappy-game-canvas {
+    width: 100%;
+    height: auto !important;
+  }
+
+  .flappy-game-overlay {
+    top: 16px;
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
+  }
+
+  .pixel-text {
+    font-size: 1.65rem;
+  }
+
+  .cabinet-controls {
+    padding: 14px 22px;
+  }
+
+  /* Poster Lab / Studio Print Wall */
+  .studio-print-wall .folder-body {
+    padding: 26px 14px !important;
+    min-height: 0;
+  }
+
+  .print-wall-board {
+    padding: 44px 14px 24px;
+  }
+
+  .print-wall-header-tag {
+    left: 14px;
+    padding: 8px 14px;
+  }
+}
+
+/* --- SMALL MOBILE (320px - 479px) --- */
+@media (max-width: 479px) {
+  :root {
+    --nav-height: 58px;
+  }
+
+  .ruler-nav {
+    height: 58px;
+  }
+
+  .workspace {
+    padding-top: 68px !important;
+  }
+
+  .logo-txt-cursive {
+    font-size: 1.55rem;
+  }
+
+  .logo-sub {
+    font-size: 0.52rem;
+  }
+
+  .nav-status {
+    font-size: 0.56rem;
+    letter-spacing: 0.02em;
+    gap: 4px;
+  }
+
+  .mobile-menu-toggle {
+    width: 28px;
+    height: 24px;
+    gap: 3px;
+    margin-bottom: 4px;
+  }
+
+  .mobile-menu-toggle span {
+    width: 12px;
+    height: 1.75px;
+  }
+
+  .mobile-menu-toggle.is-open span:nth-child(1) {
+    transform: translateY(4.75px) rotate(45deg);
+  }
+
+  .mobile-menu-toggle.is-open span:nth-child(3) {
+    transform: translateY(-4.75px) rotate(-45deg);
+  }
+
+  .hero-meta-row {
+    gap: 6px;
+    margin-bottom: 12px;
+    flex-wrap: nowrap;
+  }
+
+  .hero-badge {
+    min-width: 0;
+    flex: 1 1 0;
+    padding: 5px 7px;
+    border-width: 2px;
+    box-shadow: 2px 2px 0px var(--color-border);
+  }
+
+  .hero-badge span {
+    font-size: 0.46rem;
+    margin-bottom: 1px;
+  }
+
+  .hero-badge strong {
+    font-size: 0.54rem;
+    line-height: 1.12;
+  }
+
+  .hero-title-frame {
+    padding: 20px 12px;
+    margin-bottom: 14px;
+  }
+
+  .hero-title-logo-wrap {
+    max-width: calc(100% - 62px);
+  }
+
+  .hero-mascot-container {
+    width: 48px;
+    height: 48px;
+    margin-left: 0;
+  }
+
+  .hero-cta-row {
+    gap: 10px;
+  }
+
+  .sketchy-arrow {
+    width: 64px;
+  }
+
+  .arrow-caption {
+    font-size: 0.8rem;
+  }
+
+  .hero-cta-row .btn-huge {
+    font-size: 0.92rem;
+    padding: 12px 18px;
+  }
+
+  .hero-title-wrapper .sticker-star svg {
+    width: 38px;
+    height: 38px;
+  }
+
+  .hero-title-wrapper .sticker-star .sticker-label {
+    font-size: 0.54rem;
+    margin-top: 12px;
+    padding: 1px 4px;
+  }
+
+  .desktop-items {
+    gap: 6px;
+    margin-bottom: 14px;
+  }
+
+  .desktop-items .sticky-note {
+    padding: 7px 5px;
+  }
+
+  .desktop-items .handwritten {
+    font-size: 0.56rem;
+    line-height: 1.12;
+  }
+
+  .desktop-items .sticky-note.note-pink .monospace-caps {
+    font-size: 0.62rem;
+    margin-bottom: 3px;
+    padding-bottom: 2px;
+  }
+
+  .desktop-items .todo-list li {
+    font-size: 0.5rem;
+    gap: 3px;
+    margin-bottom: 3px;
+  }
+
+  .desktop-items .todo-list li input[type="checkbox"] {
+    width: 10px;
+    height: 10px;
+    border-width: 1.5px;
+  }
+
+  .desktop-items .polaroid-frame {
+    padding: 4px 4px 7px;
+  }
+
+  .desktop-items .polaroid-caption {
+    font-size: 0.56rem;
+    margin-top: 3px;
+  }
+
+  .btn-huge {
+    font-size: 1.05rem;
+    padding: 14px 24px;
+  }
+
+  .about-box {
+    padding: 9px 20px;
+  }
+
+  .project-folder {
+    top: 66px;
+    height: clamp(430px, calc(100dvh - 96px), 535px);
+    margin-bottom: 120px;
+    --tab-width: min(132px, 45%);
+    --tab-height: 36px;
+  }
+
+  .project-folder:last-of-type {
+    margin-bottom: 96px !important;
+  }
+
+  .folder-tab {
+    left: calc(var(--i) * min(32px, 10.5%)) !important;
+  }
+
+  .folder-body {
+    padding: 16px 14px;
+  }
+
+  .project-title {
+    font-size: 1.45rem;
+  }
+
+  .project-desc {
+    font-size: 0.82rem;
+  }
+
+  .project-visual .visual-container {
+    max-height: 200px;
+    min-height: 125px;
+  }
+
+  .work-more-btn-wrap {
+    margin-top: -45px !important;
+  }
+
+  .work-more-btn-wrap .btn {
+    padding: 15px 24px;
+  }
+
+  .btn-handwritten-note {
+    font-size: 1.25rem;
+    left: 12px;
+  }
+
+  .notes-grid {
+    grid-template-columns: 1fr;
+    grid-gap: 14px;
+  }
+
+  .meta-note:nth-child(n) {
+    transform: rotate(0deg);
+  }
+
+  .archive-card-tab {
+    width: min(176px, calc(100% - 20px));
+  }
+
+  .archive-card-body {
+    padding: 16px;
+  }
+
+  .vintage-labels-row {
+    gap: 10px;
+  }
+
+  .matchbox-side-label {
+    font-size: 0.75rem;
+  }
+}
+
+@media (max-width: 359px) {
+  .logo-sub {
+    display: none;
+  }
+
+  .hero-cta-row {
+    flex-wrap: wrap;
   }
 }
 

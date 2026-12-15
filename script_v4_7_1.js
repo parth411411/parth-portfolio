@@ -144,10 +144,16 @@ document.addEventListener('DOMContentLoaded', () => {
         
         // Force scroll-spy coordinates and timeline recalculations
         window.dispatchEvent(new Event('resize'));
+        if (typeof ScrollTrigger !== 'undefined') {
+          ScrollTrigger.refresh(true);
+        }
         
         setTimeout(() => {
           if (preloader.parentNode) {
             preloader.parentNode.removeChild(preloader);
+          }
+          if (typeof ScrollTrigger !== 'undefined') {
+            ScrollTrigger.refresh(true);
           }
         }, 800);
       }
@@ -393,87 +399,16 @@ document.addEventListener('DOMContentLoaded', () => {
     typeof window.matchMedia === 'function' &&
     window.matchMedia('(hover: none) and (pointer: coarse)').matches;
 
-  function getScaleFactor(el) {
-    if (!el) return 1;
-    const inner = el.closest('.scale-inner');
-    if (inner && inner.dataset.scaleFactor) {
-      const f = parseFloat(inner.dataset.scaleFactor);
-      return Number.isFinite(f) && f > 0 ? f : 1;
-    }
+  function getScaleFactor() {
     return 1;
-  }
-
-  function ensureScaleStage(el) {
-    if (!el || !el.parentNode) return null;
-    if (el.parentNode.classList && el.parentNode.classList.contains('scale-inner')) {
-      return {
-        stage: el.parentNode.parentNode,
-        inner: el.parentNode
-      };
-    }
-    const stage = document.createElement('div');
-    stage.className = 'scale-stage';
-    const inner = document.createElement('div');
-    inner.className = 'scale-inner';
-    el.parentNode.insertBefore(stage, el);
-    inner.appendChild(el);
-    stage.appendChild(inner);
-    return { stage, inner };
-  }
-
-  function getInnerWidth(container) {
-    if (!container) return window.innerWidth;
-    const cs = getComputedStyle(container);
-    const padL = parseFloat(cs.paddingLeft) || 0;
-    const padR = parseFloat(cs.paddingRight) || 0;
-    return Math.max(0, container.clientWidth - padL - padR);
-  }
-
-  function setScaledElement(el, refWidth, { hostEl = null, hostClass = '', minWidth = 0, forceUnscaled = false } = {}) {
-    if (!el) return 1;
-    const pair = ensureScaleStage(el);
-    if (!pair) return 1;
-    const { stage, inner } = pair;
-    const measureParent = stage.parentElement;
-    const availW = getInnerWidth(measureParent);
-
-    const shouldScale = !forceUnscaled && availW > 0 && availW < refWidth && (minWidth === 0 || window.innerWidth <= minWidth);
-
-    if (!shouldScale) {
-      stage.classList.remove('is-scaled-stage');
-      stage.style.width = '';
-      stage.style.height = '';
-      inner.style.width = '';
-      inner.style.transform = '';
-      inner.style.transformOrigin = '';
-      inner.dataset.scaleFactor = '1';
-      el.classList.remove('is-scaled');
-      if (hostEl && hostClass) hostEl.classList.remove(hostClass);
-      return 1;
-    }
-
-    const scale = Math.min(1, availW / refWidth);
-    el.classList.add('is-scaled');
-    if (hostEl && hostClass) hostEl.classList.add(hostClass);
-    stage.classList.add('is-scaled-stage');
-    inner.style.width = `${refWidth}px`;
-    inner.style.transformOrigin = 'top left';
-    inner.style.transform = `scale(${scale})`;
-    inner.dataset.scaleFactor = String(scale);
-
-    // Measure unscaled height after width/class changes settle
-    const naturalH = inner.offsetHeight;
-    stage.style.width = `${Math.round(refWidth * scale)}px`;
-    stage.style.height = `${Math.round(naturalH * scale)}px`;
-    return scale;
   }
 
   function scaleArcadeLightbox() {
     const frame = document.querySelector('.arcade-cabinet-frame');
     if (!frame) return;
     frame.style.transform = '';
-    const vw = window.innerWidth - 48;
-    const vh = window.innerHeight - 56;
+    const vw = window.innerWidth - 32;
+    const vh = window.innerHeight - 40;
     const fw = frame.offsetWidth || 480;
     const fh = frame.offsetHeight || 680;
     const scale = Math.min(1, vw / fw, vh / fh);
@@ -482,124 +417,54 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  let scalingListenerBound = false;
-  function applyProportionalScaling() {
-    // 1. Ruler Navigation (single-row 3-column desktop bar scaled cleanly below 1020px)
+  let layoutSyncBound = false;
+  function syncLayoutMetrics() {
     const rulerNav = document.querySelector('.ruler-nav');
-    const navContent = document.querySelector('.ruler-nav .nav-content');
-    if (rulerNav && navContent) {
-      const navScale = setScaledElement(navContent, 1020, { hostEl: rulerNav, hostClass: 'is-scaled-nav' });
-      if (navScale < 0.999) {
-        rulerNav.style.height = `${Math.max(44, Math.round(70 * navScale))}px`;
-      } else {
-        rulerNav.style.height = '';
-      }
+    if (rulerNav) {
       document.documentElement.style.setProperty('--nav-height', `${rulerNav.offsetHeight}px`);
     }
 
-    // 2. Hero composition (1380px reference width)
-    const heroSection = document.getElementById('hero');
+    // Place .desktop-items outside .hero-title-frame (3 desk cards in a row)
+    // and tuck .sticker-star close to the logo/mascot on <=1023px;
+    // restore exact original desktop nesting on >=1024px.
     const heroContainer = document.querySelector('.hero-container');
-    if (heroSection && heroContainer) {
-      setScaledElement(heroContainer, 1380, { hostEl: heroSection, hostClass: 'has-scaled-hero' });
+    const heroFrame = document.querySelector('.hero-title-frame');
+    const heroTitleWrapper = document.querySelector('.hero-title-wrapper');
+    const desktopItems = document.querySelector('.desktop-items');
+    const starSticker = heroContainer ? heroContainer.querySelector('.sticker-star') : null;
+    if (heroContainer && heroFrame && desktopItems) {
+      if (window.innerWidth <= 1023) {
+        if (desktopItems.parentElement === heroFrame) {
+          heroFrame.insertAdjacentElement('afterend', desktopItems);
+        }
+        if (starSticker && heroTitleWrapper && starSticker.parentElement !== heroTitleWrapper) {
+          heroTitleWrapper.appendChild(starSticker);
+        }
+      } else {
+        if (starSticker && starSticker.parentElement !== desktopItems) {
+          desktopItems.appendChild(starSticker);
+        }
+        if (desktopItems.parentElement !== heroFrame) {
+          heroFrame.appendChild(desktopItems);
+        }
+      }
     }
 
-    // 3. About composition (940px reference width)
-    const aboutSection = document.getElementById('about');
-    const aboutContainer = document.querySelector('.about-container');
-    if (aboutSection && aboutContainer) {
-      setScaledElement(aboutContainer, 940, { hostEl: aboutSection, hostClass: 'has-scaled-about' });
-    }
-
-    // 4. Work header ("explore my work" + "Hardwork.")
-    const workHeader = document.querySelector('.work-header-content');
-    if (workHeader) {
-      setScaledElement(workHeader, 1040);
-    }
-
-    // 5. Project folders: sticky stacking on >=1025px, proportionally scaled 2-col desktop folders on <=1024px
-    const isFolderScaledView = window.innerWidth <= 1024;
-    document.querySelectorAll('.project-folder').forEach(folder => {
-      setScaledElement(folder, 1060, { forceUnscaled: !isFolderScaledView });
-    });
-    const workMoreBtn = document.querySelector('.work-more-btn-wrap');
-    if (workMoreBtn) {
-      setScaledElement(workMoreBtn, 760, { forceUnscaled: !isFolderScaledView });
-    }
-
-    // 6. Current Quests (4-column desktop sticky-note row)
-    const questsSection = document.getElementById('quests');
-    const questsContainer = document.querySelector('.quests-container');
-    if (questsSection && questsContainer) {
-      setScaledElement(questsContainer, 1140, { hostEl: questsSection, hostClass: 'has-scaled-quests' });
-    }
-
-    // 7. Cursor Dodge cabinet
-    const gameSection = document.getElementById('game');
-    const gameBox = document.querySelector('.game-box-wrapper');
-    if (gameSection && gameBox) {
-      setScaledElement(gameBox, 780, { hostEl: gameSection, hostClass: 'has-scaled-game' });
-    }
-
-    // 8. Projects Archive 2-col gallery + single-row list
-    const archiveGallery = document.querySelector('.archive-gallery-section');
-    if (archiveGallery) {
-      setScaledElement(archiveGallery, 1020);
-    }
-    const playgroundArchive = document.querySelector('.playground-archive-section');
-    if (playgroundArchive) {
-      setScaledElement(playgroundArchive, 1020);
-    }
-
-    // 9. Case-study composed sections
-    const nlHero = document.querySelector('.case-study-hero');
-    if (nlHero && nlHero.querySelector('.notes-grid')) {
-      setScaledElement(nlHero, 1040);
-    }
-    const csFooterNav = document.querySelector('.case-study-footer-nav');
-    if (csFooterNav) {
-      setScaledElement(csFooterNav, 760);
-    }
-    const arcadeSpecSheet = document.querySelector('.arcade-spec-sheet');
-    if (arcadeSpecSheet) {
-      setScaledElement(arcadeSpecSheet, 1080);
-    }
-    const manualClipboard = document.querySelector('.manual-clipboard');
-    if (manualClipboard) {
-      setScaledElement(manualClipboard, 1080);
-    }
-    const illWrapper = document.querySelector('.illustrations-visual-wrapper');
-    if (illWrapper) {
-      setScaledElement(illWrapper, 1060);
-    }
-    const posterGrid = document.getElementById('grid-posters');
-    if (posterGrid) {
-      setScaledElement(posterGrid, 1060);
-    }
-
-    // 10. Matchbox Contact section (shared across all pages)
-    const contactSection = document.getElementById('contact');
-    const matchboxContainer = document.querySelector('.matchbox-container');
-    if (contactSection && matchboxContainer) {
-      setScaledElement(matchboxContainer, 740, { hostEl: contactSection, hostClass: 'has-scaled-contact' });
-    }
-
-    // 11. Arcade modal if open
     const arcadeLightbox = document.getElementById('arcade-lightbox');
     if (arcadeLightbox && arcadeLightbox.classList.contains('active')) {
       scaleArcadeLightbox();
     }
   }
 
-  function initProportionalScaling() {
-    applyProportionalScaling();
-    if (!scalingListenerBound) {
-      scalingListenerBound = true;
+  function initLayoutSync() {
+    syncLayoutMetrics();
+    if (!layoutSyncBound) {
+      layoutSyncBound = true;
       let resizeRaf = null;
       window.addEventListener('resize', () => {
         if (resizeRaf) cancelAnimationFrame(resizeRaf);
         resizeRaf = requestAnimationFrame(() => {
-          applyProportionalScaling();
+          syncLayoutMetrics();
           if (typeof ScrollTrigger !== 'undefined') {
             ScrollTrigger.refresh();
           }
@@ -607,15 +472,15 @@ document.addEventListener('DOMContentLoaded', () => {
       }, { passive: true });
 
       window.addEventListener('load', () => {
-        applyProportionalScaling();
+        syncLayoutMetrics();
         if (typeof ScrollTrigger !== 'undefined') {
-          ScrollTrigger.refresh();
+          ScrollTrigger.refresh(true);
         }
       }, { once: true });
 
       if (document.fonts && document.fonts.ready) {
         document.fonts.ready.then(() => {
-          applyProportionalScaling();
+          syncLayoutMetrics();
           if (typeof ScrollTrigger !== 'undefined') {
             ScrollTrigger.refresh();
           }
@@ -624,13 +489,77 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
+  let mobileNavCleanup = null;
+  function initMobileNav() {
+    if (mobileNavCleanup) {
+      mobileNavCleanup();
+      mobileNavCleanup = null;
+    }
+
+    const toggleBtn = document.querySelector('.mobile-menu-toggle');
+    const drawer = document.querySelector('.mobile-nav-drawer');
+    if (!toggleBtn || !drawer) return;
+
+    function setDrawerState(open) {
+      toggleBtn.classList.toggle('is-open', open);
+      drawer.classList.toggle('is-open', open);
+      toggleBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      drawer.setAttribute('aria-hidden', open ? 'false' : 'true');
+    }
+
+    function onToggleClick(e) {
+      e.stopPropagation();
+      const nextOpen = !drawer.classList.contains('is-open');
+      setDrawerState(nextOpen);
+    }
+
+    function onDocClick(e) {
+      if (!drawer.classList.contains('is-open')) return;
+      if (!e.target.closest('.mobile-nav-drawer') && !e.target.closest('.mobile-menu-toggle')) {
+        setDrawerState(false);
+      }
+    }
+
+    function onKeyDown(e) {
+      if (e.key === 'Escape' && drawer.classList.contains('is-open')) {
+        setDrawerState(false);
+      }
+    }
+
+    function onResize() {
+      if (window.innerWidth >= 1024 && drawer.classList.contains('is-open')) {
+        setDrawerState(false);
+      }
+    }
+
+    const drawerLinks = Array.from(drawer.querySelectorAll('.mobile-nav-item'));
+    function onLinkClick() {
+      setDrawerState(false);
+    }
+
+    toggleBtn.addEventListener('click', onToggleClick);
+    document.addEventListener('click', onDocClick);
+    document.addEventListener('keydown', onKeyDown);
+    window.addEventListener('resize', onResize, { passive: true });
+    drawerLinks.forEach(link => link.addEventListener('click', onLinkClick));
+
+    mobileNavCleanup = () => {
+      setDrawerState(false);
+      toggleBtn.removeEventListener('click', onToggleClick);
+      document.removeEventListener('click', onDocClick);
+      document.removeEventListener('keydown', onKeyDown);
+      window.removeEventListener('resize', onResize);
+      drawerLinks.forEach(link => link.removeEventListener('click', onLinkClick));
+    };
+  }
+
   function initPage(path) {
     const isHome = path.endsWith('/') || path.endsWith('index.html') || (!path.includes('projects.html') && !path.includes('case-study/'));
     const isProjects = path.includes('projects.html');
     const isCaseStudy = path.includes('case-study/');
 
-    // Apply proportional scaling before scroll-spy & GSAP calculate coordinates
-    initProportionalScaling();
+    initLayoutSync();
+    initMobileNav();
 
     // Custom hand-drawn cursor pointer move
     initCursor();
@@ -662,11 +591,15 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     }
 
-    // Re-sync heights once initial components mount
-    applyProportionalScaling();
+    syncLayoutMetrics();
   }
 
   function cleanupPage() {
+    if (mobileNavCleanup) {
+      mobileNavCleanup();
+      mobileNavCleanup = null;
+    }
+
     // 1. Destroy all ScrollTrigger animations to prevent memory leaks
     if (typeof ScrollTrigger !== 'undefined') {
       ScrollTrigger.getAll().forEach(trigger => trigger.kill());
@@ -829,6 +762,34 @@ document.addEventListener('DOMContentLoaded', () => {
 
         topZIndex++;
         item.style.zIndex = topZIndex;
+
+        // Touch & compact viewports: use grid flow with tap feedback instead of dragging
+        if (window.innerWidth <= 1023 || e.pointerType === 'touch') {
+          startX = e.clientX;
+          startY = e.clientY;
+          const onTapEnd = (upEvt) => {
+            document.removeEventListener('pointerup', onTapEnd);
+            document.removeEventListener('pointercancel', onTapCancel);
+            if (Math.hypot(upEvt.clientX - startX, upEvt.clientY - startY) < 12) {
+              if (item.classList.contains('sticker-star')) {
+                item.classList.toggle('is-tapped');
+              } else {
+                const popped = item.classList.toggle('is-tapped');
+                item.style.transform = popped
+                  ? `translateY(-4px) scale(1.03) rotate(${randomRotation * 0.4}deg)`
+                  : `rotate(${randomRotation}deg)`;
+              }
+            }
+          };
+          const onTapCancel = () => {
+            document.removeEventListener('pointerup', onTapEnd);
+            document.removeEventListener('pointercancel', onTapCancel);
+          };
+          document.addEventListener('pointerup', onTapEnd);
+          document.addEventListener('pointercancel', onTapCancel);
+          return;
+        }
+
         isDragging = true;
         item.classList.add('dragging');
 
@@ -1461,66 +1422,106 @@ document.addEventListener('DOMContentLoaded', () => {
     // Disable ScrollTrigger.normalizeScroll entirely to prevent desktop trackpad lag issues
     ScrollTrigger.normalizeScroll(false);
 
-    // Fade-in main layout sections
+    // Fade-in main layout sections without placing transforms on #work (which holds sticky folders)
     const sections = document.querySelectorAll('section');
     sections.forEach(section => {
-      if (section.id !== 'hero') {
-        gsap.from(section, {
-          scrollTrigger: {
-            trigger: section,
-            start: 'top 88%',
-            toggleActions: 'play none none none'
-          },
-          opacity: 0,
-          y: 40,
-          duration: 0.6,
-          ease: 'power2.out'
-        });
+      if (section.id === 'hero') return;
+      if (section.id === 'work') {
+        const workHeader = section.querySelector('.work-header-content');
+        if (workHeader) {
+          gsap.from(workHeader, {
+            scrollTrigger: {
+              trigger: workHeader,
+              start: 'top 88%',
+              toggleActions: 'play none none none',
+              fastScrollEnd: true
+            },
+            opacity: 0,
+            y: 36,
+            duration: 0.55,
+            ease: 'power2.out',
+            clearProps: 'transform'
+          });
+        }
+        return;
       }
+
+      gsap.from(section, {
+        scrollTrigger: {
+          trigger: section,
+          start: 'top 88%',
+          toggleActions: 'play none none none',
+          fastScrollEnd: true
+        },
+        opacity: 0,
+        y: 36,
+        duration: 0.55,
+        ease: 'power2.out',
+        clearProps: 'transform'
+      });
     });
 
-    // Reveal and stack project folders using responsive matchMedia
+    // Reveal & animate homepage elements across breakpoints
     if (isHome) {
       const folders = document.querySelectorAll('.project-folder');
+      const quests = document.querySelectorAll('.quest-card');
       const mm = gsap.matchMedia();
 
-      // Desktop: Smooth sticky stacking with automatic offscreen culling of the folder body (keeping tabs visible)
-      mm.add("(min-width: 1025px)", () => {
-        folders.forEach((folder, idx) => {
-          if (idx > 0) {
-            const prevFolderBody = folders[idx - 1].querySelector('.folder-body');
-            if (prevFolderBody) {
-              gsap.to(prevFolderBody, {
-                scrollTrigger: {
-                  trigger: folder,
-                  start: "top 170px",
-                  end: "top 110px",
-                  scrub: true,
-                  invalidateOnRefresh: true
-                },
-                opacity: 0,
-                visibility: 'hidden',
-                ease: 'none'
-              });
+      if (quests.length) {
+        gsap.from(quests, {
+          scrollTrigger: {
+            trigger: '.quests-board',
+            start: 'top 86%',
+            toggleActions: 'play none none none',
+            fastScrollEnd: true
+          },
+          opacity: 0,
+          y: 28,
+          duration: 0.45,
+          stagger: 0.08,
+          ease: 'power2.out',
+          clearProps: 'transform'
+        });
+      }
+
+      // Desktop & mobile: native CSS position:sticky handles card-over-card folder overlap cleanly without transforms on .project-folder.
+      // At >= 1024px, add subtle scroll parallax on floating hero badges & polaroid; at <= 1023px, animate inner card content reveal gently without putting transforms on the sticky .project-folder wrapper.
+      mm.add("(min-width: 1024px)", () => {
+        const heroEl = document.getElementById('hero');
+        const parallaxTargets = document.querySelectorAll('.hero-badge.rotated-left, .hero-badge.rotated-right, .polaroid-frame');
+        parallaxTargets.forEach((el, idx) => {
+          gsap.to(el, {
+            y: idx % 2 === 0 ? -18 : -12,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: heroEl || el,
+              start: 'top top',
+              end: 'bottom top',
+              scrub: true
             }
-          }
+          });
         });
       });
 
-      // Tablet/Mobile: Light fade-up reveals as scaled folder stages enter viewport
-      mm.add("(max-width: 1024px)", () => {
+      mm.add("(max-width: 1023px)", () => {
         folders.forEach(folder => {
-          const animTarget = folder.closest('.scale-stage') || folder;
-          gsap.from(animTarget, {
+          const info = folder.querySelector('.project-info');
+          const visual = folder.querySelector('.project-visual');
+          const targets = [info, visual].filter(Boolean);
+          if (!targets.length) return;
+          gsap.from(targets, {
             scrollTrigger: {
-              trigger: animTarget,
-              start: 'top 88%',
-              toggleActions: 'play none none none'
+              trigger: folder,
+              start: 'top 90%',
+              toggleActions: 'play none none none',
+              fastScrollEnd: true
             },
             opacity: 0,
-            y: 40,
-            duration: 0.6,
-            ease: 'power2.out'
+            y: 18,
+            duration: 0.4,
+            stagger: 0.08,
+            ease: 'power2.out',
+            clearProps: 'transform'
           });
         });
       });
